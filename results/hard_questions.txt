@@ -1,10 +1,12 @@
 easy 100 questions (83% accepted), hard 449 (60% accepted)
+held-out hard: 120 questions, 37 rejected | held-out easy: 30 questions, 3 rejected
+training pools: easy 70, hard 329  (a cell whose n equals its pool size has one distinct training set, so its spread is not a spread)
 
 train on      n |   AUC on held-out hard  AUC on held-out easy
 easy         35 |            0.568 ±0.085           0.795 ±0.110
 hard         35 |            0.636 ±0.065           0.528 ±0.263
 mix          35 |            0.633 ±0.075           0.401 ±0.261
-easy         70 |            0.626 ±0.009           0.923 ±0.011
+easy         70 |            0.626 ±0.009           0.923 ±0.011   <- single training set
 hard         70 |            0.673 ±0.029           0.448 ±0.259
 mix          70 |            0.672 ±0.041           0.445 ±0.274
 hard        140 |            0.686 ±0.025           0.369 ±0.241

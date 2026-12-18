@@ -1,7 +1,7 @@
 """Does the classifier learn more from harder questions? (A professor's suggestion.)
 
 The labelled API questions come from two sources: 100 written for the project (easier: gpt-4o-mini's answer is accepted
-83% of the time) and 449 sampled from public Korean question sets (harder: 56%). Target: will gpt-4o-mini's answer be
+83% of the time) and 449 sampled from public Korean question sets (harder: 60% pooled). Target: will gpt-4o-mini's answer be
 accepted? (the one model labelled on all 549).
 
 For each training-set size, train on (a) easy questions only, (b) hard questions only, (c) a mix in the natural proportion,
@@ -32,6 +32,8 @@ print(f"easy {sum(src == 'easy')} questions ({y[src == 'easy'].mean() * 100:.0f}
 rng = np.random.default_rng(0)
 te_e = rng.choice(np.where(src == "easy")[0], 30, replace=False); te_h = rng.choice(np.where(src == "hard")[0], 120, replace=False)
 pool_e = np.setdiff1d(np.where(src == "easy")[0], te_e); pool_h = np.setdiff1d(np.where(src == "hard")[0], te_h)
+print(f"held-out hard: {len(te_h)} questions, {int((1 - y[te_h]).sum())} rejected | held-out easy: {len(te_e)} questions, {int((1 - y[te_e]).sum())} rejected")
+print(f"training pools: easy {len(pool_e)}, hard {len(pool_h)}  (a cell whose n equals its pool size has one distinct training set, so its spread is not a spread)")
 
 
 def auc(tr, te):
@@ -55,7 +57,8 @@ for n in (35, 70, 140, 280):
                 ne = min(len(pool_e), round(n * len(pool_e) / (len(pool_e) + len(pool_h))))
                 tr = np.concatenate([r2.choice(pool_e, ne, replace=False), r2.choice(pool_h, n - ne, replace=False)])
             a_h.append(auc(tr, te_h)); a_e.append(auc(tr, te_e))
-        print(f"{name:<10}{n:>5} | {np.nanmean(a_h):>16.3f} ±{np.nanstd(a_h):.3f}{np.nanmean(a_e):>16.3f} ±{np.nanstd(a_e):.3f}")
+        one = (name == "easy" and n >= len(pool_e))
+        print(f"{name:<10}{n:>5} | {np.nanmean(a_h):>16.3f} ±{np.nanstd(a_h):.3f}{np.nanmean(a_e):>16.3f} ±{np.nanstd(a_e):.3f}" + ("   <- single training set" if one else ""))
         out.append([name, n, round(float(np.nanmean(a_h)), 3), round(float(np.nanstd(a_h)), 3), round(float(np.nanmean(a_e)), 3), round(float(np.nanstd(a_e)), 3)])
 with open(os.path.join(HERE, "hard_questions.csv"), "w", encoding="utf-8-sig", newline="") as f:
     cw = csv.writer(f); cw.writerow(["trained_on", "n_train", "auc_on_hard", "sd", "auc_on_easy", "sd"]); cw.writerows(out)
