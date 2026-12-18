@@ -1,0 +1,57 @@
+﻿data,part,router,tau,first_ok_pct,final_ok_pct,retries_per_100,wh_per_100,usd_per_100
+api,curve,classifier,0.4,68.4,98.4,46.8,11.394,0.053709
+api,curve,table,0.4,66.7,98.4,52.2,11.393,0.053287
+api,curve,classifier,0.45,69.2,98.4,44.7,11.697,0.054576
+api,curve,table,0.45,66.8,98.4,51.6,11.579,0.054491
+api,curve,classifier,0.5,71.4,98.4,40.8,11.877,0.05506
+api,curve,table,0.5,69.0,98.4,45.3,11.741,0.058623
+api,curve,classifier,0.55,73.4,98.4,37.8,12.404,0.056515
+api,curve,table,0.55,69.5,98.4,43.9,11.828,0.059246
+api,curve,classifier,0.6,76.0,98.4,34.8,13.709,0.060114
+api,curve,table,0.6,69.5,98.4,43.9,11.828,0.059246
+api,curve,classifier,0.65,79.8,98.4,30.2,14.4,0.063724
+api,curve,table,0.65,77.6,98.4,33.4,14.137,0.067319
+api,curve,classifier,0.7,82.6,98.4,27.6,17.427,0.082577
+api,curve,table,0.7,81.5,98.4,28.0,17.115,0.075753
+api,curve,classifier,0.75,84.8,98.4,25.8,20.931,0.102444
+api,curve,table,0.75,83.2,98.4,25.3,17.531,0.072879
+api,curve,classifier,0.8,85.5,98.4,25.1,25.472,0.131054
+api,curve,table,0.8,84.8,98.4,23.4,17.799,0.075475
+api,curve,classifier,0.85,86.3,98.4,24.0,32.27,0.168965
+api,curve,table,0.85,91.2,98.4,16.9,30.616,0.1139
+api,curve,classifier,0.9,88.5,98.4,20.2,40.313,0.229275
+api,curve,table,0.9,91.4,98.4,16.9,38.627,0.183927
+api,curve,classifier,0.95,91.3,98.4,17.1,52.865,0.330914
+api,curve,table,0.95,91.8,98.4,16.6,58.851,0.383164
+api,operating point,price-only plan (table),,80.0,98.4,31.6,17.553,0.06668
+api,operating point,live Auto plan (table),,78.7,98.4,34.9,14.571,0.066232
+api,operating point,table + threshold rule,,82.4,98.4,26.7,17.291,0.074292
+api,operating point,preference classifier,,81.7,98.4,28.6,17.546,0.083467
+local,curve,classifier,0.4,67.8,94.8,63.1,9.266,0.005519
+local,curve,table,0.4,68.8,94.8,62.6,9.007,0.005631
+local,curve,classifier,0.45,67.7,94.8,63.5,9.42,0.005452
+local,curve,table,0.45,68.8,94.8,62.6,9.007,0.005631
+local,curve,classifier,0.5,68.0,94.8,64.0,9.925,0.005424
+local,curve,table,0.5,68.8,94.8,62.6,9.007,0.005631
+local,curve,classifier,0.55,68.8,94.8,63.0,10.386,0.005353
+local,curve,table,0.55,68.6,94.8,62.9,9.103,0.005602
+local,curve,classifier,0.6,69.8,94.8,61.6,11.043,0.005262
+local,curve,table,0.6,67.3,94.8,65.0,9.54,0.005511
+local,curve,classifier,0.65,71.5,94.8,58.4,11.865,0.005061
+local,curve,table,0.65,68.5,94.8,63.3,10.714,0.004822
+local,curve,classifier,0.7,73.0,94.8,56.1,13.19,0.004756
+local,curve,table,0.7,70.8,94.8,59.2,12.341,0.00418
+local,curve,classifier,0.75,75.7,94.8,52.2,14.801,0.004422
+local,curve,table,0.75,76.6,94.8,49.8,13.858,0.003793
+local,curve,classifier,0.8,79.5,94.8,47.2,17.141,0.003992
+local,curve,table,0.8,79.2,94.8,47.0,15.627,0.003721
+local,curve,classifier,0.85,81.0,94.8,45.8,20.184,0.003628
+local,curve,table,0.85,79.2,94.8,47.8,20.261,0.003866
+local,curve,classifier,0.9,82.3,94.8,45.0,23.385,0.003606
+local,curve,table,0.9,79.2,94.8,47.9,22.182,0.00361
+local,curve,classifier,0.95,82.8,94.8,44.5,24.097,0.003625
+local,curve,table,0.95,79.2,94.8,48.0,22.309,0.0036
+local,operating point,price-only plan (table),,78.4,94.8,47.8,16.582,0.00264
+local,operating point,live Auto plan (table),,75.2,94.8,51.9,14.406,0.002861
+local,operating point,table + threshold rule,,78.5,94.8,48.3,18.758,0.003706
+local,operating point,preference classifier,,80.4,94.8,46.8,19.612,0.003786

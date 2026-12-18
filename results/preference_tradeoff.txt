@@ -1,0 +1,46 @@
+
+===== api (estimated energy), per 100 questions with retries =====
+trade-off as tau varies (test folds):
+  tau |  classifier: first ok      Wh         $ |  table: first ok      Wh         $
+ 0.40 |                 68.4%   11.39   0.05371 |            66.7%   11.39   0.05329
+ 0.45 |                 69.2%   11.70   0.05458 |            66.8%   11.58   0.05449
+ 0.50 |                 71.4%   11.88   0.05506 |            69.0%   11.74   0.05862
+ 0.55 |                 73.4%   12.40   0.05651 |            69.5%   11.83   0.05925
+ 0.60 |                 76.0%   13.71   0.06011 |            69.5%   11.83   0.05925
+ 0.65 |                 79.8%   14.40   0.06372 |            77.6%   14.14   0.06732
+ 0.70 |                 82.6%   17.43   0.08258 |            81.5%   17.11   0.07575
+ 0.75 |                 84.8%   20.93   0.10244 |            83.2%   17.53   0.07288
+ 0.80 |                 85.5%   25.47   0.13105 |            84.8%   17.80   0.07547
+ 0.85 |                 86.3%   32.27   0.16897 |            91.2%   30.62   0.11390
+ 0.90 |                 88.5%   40.31   0.22927 |            91.4%   38.63   0.18393
+ 0.95 |                 91.3%   52.87   0.33091 |            91.8%   58.85   0.38316
+
+operating point set in the training fold (first-answer accuracy >= price plan - 2 points):
+router                        first ok  final ok  retries   Wh/100    $ /100  energy vs price  cost vs price  acc vs price
+price-only plan (table)          80.0%     98.4%     31.6    17.55   0.06668              +0%            +0%         +0.0
+live Auto plan (table)           78.7%     98.4%     34.9    14.57   0.06623             -17%            -1%         -1.2
+table + threshold rule           82.4%     98.4%     26.7    17.29   0.07429              -1%           +11%         +2.4
+preference classifier            81.7%     98.4%     28.6    17.55   0.08347              -0%           +25%         +1.8
+
+===== local (measured energy), per 100 questions with retries =====
+trade-off as tau varies (test folds):
+  tau |  classifier: first ok      Wh         $ |  table: first ok      Wh         $
+ 0.40 |                 67.8%    9.27   0.00552 |            68.8%    9.01   0.00563
+ 0.45 |                 67.7%    9.42   0.00545 |            68.8%    9.01   0.00563
+ 0.50 |                 68.0%    9.92   0.00542 |            68.8%    9.01   0.00563
+ 0.55 |                 68.8%   10.39   0.00535 |            68.6%    9.10   0.00560
+ 0.60 |                 69.8%   11.04   0.00526 |            67.3%    9.54   0.00551
+ 0.65 |                 71.5%   11.87   0.00506 |            68.5%   10.71   0.00482
+ 0.70 |                 73.0%   13.19   0.00476 |            70.8%   12.34   0.00418
+ 0.75 |                 75.7%   14.80   0.00442 |            76.6%   13.86   0.00379
+ 0.80 |                 79.5%   17.14   0.00399 |            79.2%   15.63   0.00372
+ 0.85 |                 81.0%   20.18   0.00363 |            79.2%   20.26   0.00387
+ 0.90 |                 82.3%   23.38   0.00361 |            79.2%   22.18   0.00361
+ 0.95 |                 82.8%   24.10   0.00363 |            79.2%   22.31   0.00360
+
+operating point set in the training fold (first-answer accuracy >= price plan - 2 points):
+router                        first ok  final ok  retries   Wh/100    $ /100  energy vs price  cost vs price  acc vs price
+price-only plan (table)          78.4%     94.8%     47.8    16.58   0.00264              +0%            +0%         +0.0
+live Auto plan (table)           75.2%     94.8%     51.9    14.41   0.00286             -13%            +8%         -3.2
+table + threshold rule           78.5%     94.8%     48.3    18.76   0.00371             +13%           +40%         +0.0
+preference classifier            80.4%     94.8%     46.8    19.61   0.00379             +18%           +43%         +1.9
