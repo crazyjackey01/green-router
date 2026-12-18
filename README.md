@@ -30,7 +30,7 @@ GR_MOCK=1 .venv/bin/python demo.py            # whole flow with fake model repli
 
 For real answers, create `.env` with `OPENAI_BASE_URL`, `OPENAI_API_KEY` (an OpenRouter key works), `GR_MODE=learn`, `GR_USE_PREFERENCE=1`, then `./serve.sh` and open http://localhost:8000.
 
-**Not in the repository:** RouteLLM's weights (download `routellm/bert_gpt4_augmented` into `data/cache/routellm_bert`), the trained classifier, the request log, raw model answers, and the public benchmark samples, whose redistribution terms I have not checked. The scripts in `results/` therefore do not rerun from a fresh clone; their outputs are committed beside them.
+**Not in the repository:** RouteLLM's weights (download `routellm/bert_gpt4_augmented` into `data/cache/routellm_bert`), the trained classifier, the request log, raw model answers, and the public benchmark samples (redistribution terms unchecked). The experiment scripts in `results/` therefore do not rerun from a fresh clone; their outputs are committed beside them.
 
 ## Acceptance criteria and results
 
@@ -55,11 +55,12 @@ Other results:
 - **Harder questions** (another suggestion). Training on hard questions scored 0.05–0.07 AUC higher than on equally many easy ones, but only when tested on hard questions, and it still levelled off. The reverse check had three rejected answers, too few to use. Not confirmed, not refuted (`results/hard_questions.md`).
 - **More labels.** Mean AUC rose from 0.54 to 0.69 between 600 and 1,794 labelled answers, nearly flat at the end.
 - **Representations.** bge-m3, RouteLLM frozen, both, and RouteLLM fine-tuned all reached 0.68–0.69.
+- **Room left.** At equal accuracy the classifier and the table need the same energy, within 5% (`results/frontier_routellm.txt`). A perfect predictor would need 8.8 Wh per 100 questions with 98% of first answers accepted, against 15.4 Wh and 80% now.
 - **Real users.** 13 logged requests from other people. The classifier's predictions did not separate retried answers (mean 0.75, n=3) from accepted ones (0.73, n=7).
 
 ## Work process
 
-- **1–3 Dec.** Labelling pipeline, a fixed ladder of models, then the learning table, with replay experiments to check each. Local models were metered to get measured energy.
+- **1–3 Dec.** Labelling pipeline, a fixed ladder, then the learning table, each checked by replay. Local models were metered.
 - **18 Dec.** Version control started here, with a snapshot commit; earlier work has no history. Then, in order: the preference classifier; a test fixed before looking at results; two follow-up tests once that test proved uninformative; routing-overhead metering; the RouteLLM-based version; the eco on/off test. Each step is its own commit.
 - Follow-up tests written after seeing a result say so in their headers.
 
@@ -73,7 +74,7 @@ What was kept was checked by:
 - held-out tests with criteria fixed beforehand, reported whether they passed or not;
 - trivial baselines beside every result, which is how the criterion 1 problem was found;
 - answer keys instead of an AI judge wherever available;
-- investigating results that looked too good: the eco test above, and an unusable column in the hard-question test;
+- investigating results that looked too good (the eco test, a column of the hard-question test);
 - unit tests of the routing rule.
 
 Not yet done: a human check of the AI judge's verdicts. 25 are prepared.

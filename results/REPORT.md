@@ -290,6 +290,8 @@ The summary and the acceptance-criteria table are in the top-level `README.md`. 
 | Learning curve; real-user check | `run_pref_extras.py` | `pref_extras.txt`, `preference_learning_curve.csv` |
 | Hard versus easy questions | `run_hard_questions.py` | `hard_questions.md` |
 | Energy of routing itself | `../measure_overhead.py` | `routing_overhead.csv` |
+| Whole accuracy-energy trade-off, classifier vs table, and the perfect-prediction bound | `run_frontier.py` | `frontier_routellm.txt` |
+| Each acceptance criterion, printed from the files above | `criteria.py` | |
 
 CSV files are named by representation and limit, e.g. `preference_plan_routellm_oof.csv`; `preference_plan.csv` is the first-limit RouteLLM run.
 
