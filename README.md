@@ -51,10 +51,10 @@ Notes that change how these should be read:
 
 Other results:
 
-- **Routing overhead** (a professor's objection: choosing a model also uses electricity). Metered on the laptop: 0.00003 mWh per question for the table, 0.17 mWh for the classifier, 0.79 mWh per answer for the answer-checker. The router saves about 22 mWh per question against a price-only router on the API pool. Overhead is now added to every request's reported energy. Caveat: laptop measurement against datacentre estimates.
-- **Harder questions** (another suggestion). Training on hard questions scored 0.05–0.07 AUC higher than on equally many easy ones, but only when tested on hard questions, and it still levelled off. The reverse check had three rejected answers, too few to use. Not confirmed, not refuted (`results/hard_questions.md`).
+- **Routing overhead** (a professor's objection: choosing a model also uses electricity). Metered on the laptop: 0.00003 mWh per question for the table, 0.17 mWh for the classifier, 0.79 mWh per answer for the answer-checker. The router saves about 22 mWh per question against a price-only router on the API pool. Overhead is now added to every request's reported energy. (Laptop measurement against datacentre estimates.)
+- **Harder questions** (another suggestion). Training on hard questions scored 0.05–0.07 AUC higher than on equally many easy ones when tested on hard questions, and still levelled off. The reverse check had three rejected answers, too few to use. Undecided (`results/hard_questions.md`).
 - **More labels.** Mean AUC rose from 0.54 to 0.69 between 600 and 1,794 labelled answers, nearly flat at the end.
-- **Representations.** bge-m3, RouteLLM frozen, both, and RouteLLM fine-tuned all reached 0.68–0.69.
+- **Representations.** bge-m3, RouteLLM frozen, both, RouteLLM fine-tuned: all 0.68–0.69.
 - **Room left.** At equal accuracy the classifier and the table need the same energy, within 5% (`results/frontier_routellm.txt`). A perfect predictor would need 8.8 Wh per 100 questions with 98% of first answers accepted, against 15.4 Wh and 80% now.
 - **Real users.** 13 logged requests from other people. The classifier's predictions did not separate retried answers (mean 0.75, n=3) from accepted ones (0.73, n=7).
 
@@ -83,7 +83,7 @@ Not yet done: a human check of the AI judge's verdicts. 25 are prepared.
 
 - Criterion 1 failed. Per-question prediction improves ranking but not routing at this data size.
 - Users are simulated from labels; the simulation assumes every wrong answer is retried. Real usage is 13 requests.
-- Energy for hosted models is estimated from guessed model sizes. Measured energy is laptop energy, and one 12B model ran mostly on CPU there.
+- Hosted-model energy is estimated from guessed model sizes. Measured energy is laptop energy; one 12B model ran mostly on CPU.
 - CO2 and water are fixed multiples of energy: PUE 1.15, 0.4173 kg CO2/kWh (Korea, 2023), 0.36 L/kWh (US average).
 - The table driving the same objective matches the classifier, so the gain over a price-only router comes from the energy objective, not from per-question prediction.
 - On the local pool the corrected setting lost 3.3 points of first-answer accuracy, more than the 2 it aims for.
