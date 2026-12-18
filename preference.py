@@ -219,6 +219,8 @@ def train(tau=None, source="routellm"):
     if tau is not None:
         clf.tau = tau
     clf.la, clf.lc, clf.operating = operating_point(cfg, source)
+    if os.path.exists(PATH):                       # keep the previous version for rollback
+        os.replace(PATH, PATH.replace(".joblib", "_previous.joblib"))
     joblib.dump(clf, PATH)
     print(f"operating point: la={clf.la}, lc={clf.lc}, out-of-fold check {clf.operating}")
     print(f"trained on {len(Q)} questions ({n_labels} labelled, {len(Q) - n_labels} user reactions), {clf.n_rows} (question, model) pairs -> {PATH}")

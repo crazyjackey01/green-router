@@ -276,6 +276,23 @@ Files: `results/run_equal_accuracy.py`, `results/equal_accuracy.txt`.
 - Rough data needs, **estimates, not measured**: 2,000–5,000 interactions for a solid six-kind table; 10,000–30,000 for 30–50 kinds grouped by meaning; 50,000–100,000 or more for a per-question classifier, with no assurance the last one beats the table. A new model is promoted only if it wins on held-out feedback.
 - A model list with all figures is in `results/MODELS.md`.
 
+## 10. Preference classifier and RouteLLM adaptation (18 Dec 2026)
+
+The summary and the acceptance-criteria table are in the top-level `README.md`. Files behind each statement:
+
+| Topic | Script | Output |
+|---|---|---|
+| Classifier vs table, "picks the preferred model" (fixed before running) | `run_preference.py` | `preference_test.txt` (bge-m3), `preference_test_routellm.txt` (live version) |
+| Same-accuracy trade-off curve (written after the first result) | `run_preference_tradeoff.py` | `preference_tradeoff.txt` |
+| Classifier inside the energy objective, nested | `run_preference_plan.py` | `preference_plan.txt` (bge-m3), `preference_plan_routellm.txt` (live version) |
+| Representations: bge-m3, RouteLLM frozen, both, RouteLLM fine-tuned | `run_routellm_adapt.py` | `routellm_adapt.txt`, `routellm_adapt.csv` |
+| Eco factor on and off | `run_eco_ablation.py` | `eco_ablation.txt`, `eco_ablation_diagnosis.txt` (read the caveat) |
+| Learning curve; real-user check | `run_pref_extras.py` | `pref_extras.txt`, `preference_learning_curve.csv` |
+| Hard versus easy questions | `run_hard_questions.py` | `hard_questions.md` |
+| Energy of routing itself | `../measure_overhead.py` | `routing_overhead.csv` |
+
+`preference_plan.csv` holds the latest run of `run_preference_plan.py` (the RouteLLM-based version); the bge-m3 run is kept as text only.
+
 ## 7. Files changed or added
 
 - **Changed:** `config.py`, `router.py`, `backends.py`, `db.py`, `service.py`, `app.py`, `demo.py`, `eval.py`, `measure.py`, `feedback.py`
