@@ -15,7 +15,7 @@ For every question the router observes the question text and its own record of p
 3. **Explore.** About 5% of requests go to a model it would not have chosen, so it keeps learning about all of them.
 4. **Learn.** A retry counts against the model for that kind of question, "good enough" counts for it, and silence is weighed by a small answer-checker (`checker.py`). `python preference.py train` refits the classifier on all labels plus logged reactions.
 
-RouteLLM asks one question, "is the strong model needed?", for two models. This project reuses its reading of the question and asks "will the user accept model *m*?" for every model, then lets energy and price decide among the acceptable ones.
+RouteLLM asks "is the strong model needed?" for two models. This project reuses its reading of the question, asks "will the user accept model *m*?" for every model, and lets energy and price decide among the acceptable ones.
 
 ## Run it
 
@@ -85,7 +85,7 @@ Not yet done: a human check of the AI judge's verdicts. 25 are prepared.
 - CO2 and water are fixed multiples of energy: PUE 1.15, 0.4173 kg CO2/kWh (Korea, 2023), 0.36 L/kWh (US average).
 - The table driving the same objective matches the classifier, so the gain over a price-only router comes from the energy objective, not from per-question prediction.
 - On the local pool the corrected setting lost 3.3 points of first-answer accuracy, more than the 2 it aims for.
-- 249 and 250 questions; some kinds have under 20.
+- Small samples: 249 and 250 questions.
 - The results scripts need data that is not in the repository.
 
-Detailed tables: `results/REPORT.md`. Earlier Korean README: `docs/README_ko_3dec.md`.
+Detailed tables: `results/REPORT.md`.
