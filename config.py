@@ -130,6 +130,9 @@ AUTO_ECO_LEVEL = 2                                    # '자동'이 뜻하는 �
 _lvl = os.environ.get("GR_ECO_LEVEL", "auto")        # auto | 0(가격만) | 1 | 2 | 3 | 4(전력 최우선)
 ECO_LEVEL = AUTO_ECO_LEVEL if _lvl == "auto" else int(_lvl)
 EXPLORE = float(os.environ.get("GR_EXPLORE", "0.05"))  # 탐색 최소 비율
+# 선호 분류기(preference.py): 켜면 학습 모드에서 종류별 표 대신 질문별 예측으로 시작 모델을 고른다 (탐색 요청은 그대로 표가 고른다).
+# 학습된 모델(data/preference.joblib)과 임베딩 서버가 필요하며, 없으면 표로 돌아간다.
+USE_PREFERENCE = os.environ.get("GR_USE_PREFERENCE", "0") == "1"
 # 침묵(아무 반응 없음)을 반영할 때 답 점검기(checker.py)의 의견을 쓴다. 임베딩 서버(Ollama bge-m3)가 필요하며, 없으면 건너뛴다.
 USE_CHECKER = os.environ.get("GR_USE_CHECKER", "1") == "1"
 # 4단 사다리 (2026-12-02, 라벨 249문항 기준. 답 하나당 추정 전력 / 정답률):

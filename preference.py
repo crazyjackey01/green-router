@@ -118,6 +118,65 @@ def choose(p_row, energy_order, tau):
     return int(np.argmax(p_row))
 
 
+def route(p, kind, ln, la, lc):
+    """The live routing decision. p: {model: predicted acceptance}; ln: the learner (supplies each model's average
+    cost and energy for this kind, and the retry order). Picks the model minimising
+        expected energy (retries included) - la * P(accepted) + lc * expected cost (retries included)."""
+    ids = [m for m in ln.ids if m in p]
+    ce = {m: ln.cost_energy(kind, m) for m in ids}
+    cbar = max(np.mean([ce[m][0] for m in ids]), 1e-12); ebar = max(np.mean([ce[m][1] for m in ids]), 1e-12)
+    best, best_v = None, None
+    for m in ids:
+        c_tot = e_tot = 0.0; reach = 1.0
+        for x in [m] + [y for y in ln.escalation(kind, m) if y in p]:
+            c_tot += reach * ce[x][0]; e_tot += reach * ce[x][1]; reach *= 1 - p[x]
+        v = e_tot / ebar - la * p[m] + lc * c_tot / cbar
+        if best_v is None or v < best_v:
+            best, best_v = m, v
+    return best
+
+
+def operating_point(cfg):
+    """Choose la, lc on out-of-fold predictions over the fully labelled questions: lowest energy such that first-answer
+    accuracy is within 2 points of the price-only plan and cost within +20% (the Auto eco level)."""
+    sys.path.insert(0, os.path.join(HERE, "results"))
+    from sklearn.model_selection import KFold
+    import simulate_learning as S
+    from run_preference import load, replay
+    from run_preference_plan import DA, DC, LA, LC, expected
+    ds, texts, extra = load("api")
+    items, ids = ds["items"], [m["id"] for m in ds["models"]]
+    n = len(items)
+    E, M = question_features(texts)
+    kinds_ = [it["kind"] for it in items]
+    Y = [{m: it["m"][m][0] for m in ids} for it in items]
+    Ex, Mx = question_features([e[0] for e in extra])
+    oof = np.zeros((n, len(ids)))
+    for a, b in KFold(5, shuffle=True, random_state=0).split(np.arange(n)):
+        c = PreferenceClassifier(ids, **cfg).fit(np.vstack([E[a], Ex]), np.vstack([M[a], Mx]), [kinds_[i] for i in a] + [e[1] for e in extra],
+                                                 [Y[i] for i in a] + [e[2] for e in extra])
+        oof[b] = c.proba(E[b], M[b], [kinds_[i] for i in b])
+    kl0, kl2 = S.knowledge(ds, 0), S.knowledge(ds, 2)
+    plan0 = dict(kl0.plan(0)[0]); fb = max(set(plan0.values()), key=list(plan0.values()).count)
+    base = replay(ds, items, [plan0.get(k, fb) for k in kinds_], kl0).mean(0)
+    c1 = np.array([np.mean([it["m"][m][1] for it in items]) for m in ids]); e1 = np.array([np.mean([it["m"][m][2] for it in items]) for m in ids])
+    chain = {k: [[ids.index(x) for x in kl2.escalation(k, m, 2)] for m in ids] for k in set(kinds_)}
+    best = None
+    for la in LA:
+        for lc in LC:
+            pk = []
+            for row, k in zip(oof, kinds_):
+                C, En = expected(row, chain[k], c1, e1)
+                pk.append(ids[int(np.argmin(En / e1.mean() - la * row + lc * C / c1.mean()))])
+            m_ = replay(ds, items, pk, kl0).mean(0)
+            if m_[0] >= base[0] - DA and m_[2] <= base[2] * (1 + DC) and (best is None or m_[3] < best[0]):
+                best = (m_[3], la, lc, m_[0], m_[2])
+    if best is None:
+        return 2.0, 1.0, None
+    return best[1], best[2], {"first_ok": float(best[3]), "wh_per_q": float(best[0]), "usd_per_q": float(best[4]),
+                              "price_plan_first_ok": float(base[0]), "price_plan_wh_per_q": float(base[3]), "price_plan_usd_per_q": float(base[2])}
+
+
 # ---------------------------------------------------------------- product side
 def training_data():
     """All labelled questions plus logged user reactions (retry = 0, 'good enough' = 1) -> (questions, kinds, Y)."""
@@ -144,10 +203,13 @@ def train(tau=None):
     import config
     Q, kinds_, Y, W, n_labels = training_data()
     E, M = question_features(Q)
-    clf = PreferenceClassifier(config.LEARN_POOL).fit(E, M, kinds_, Y, W)
+    cfg = dict(k=12, C=0.1)          # the configuration the training folds chose in results/run_preference.py
+    clf = PreferenceClassifier(config.LEARN_POOL, **cfg).fit(E, M, kinds_, Y, W)
     if tau is not None:
         clf.tau = tau
+    clf.la, clf.lc, clf.operating = operating_point(cfg)
     joblib.dump(clf, PATH)
+    print(f"operating point: la={clf.la}, lc={clf.lc}, out-of-fold check {clf.operating}")
     print(f"trained on {len(Q)} questions ({n_labels} labelled, {len(Q) - n_labels} user reactions), {clf.n_rows} (question, model) pairs -> {PATH}")
     return clf
 
@@ -160,6 +222,13 @@ def load():
     return _loaded
 
 
+def pick(question, kind, ln):
+    """Model the classifier would start with, or None (no trained model, or the embedding server is down)."""
+    p = predict(question, kind)
+    clf = load()
+    return (route(p, kind, ln, clf.la, clf.lc), p) if p else (None, None)
+
+
 def predict(question, kind):
     """{model: predicted acceptance} for one question, or None if no trained model / embedding server is down."""
     clf = load()
@@ -167,7 +236,7 @@ def predict(question, kind):
         return None
     try:
         E, M = question_features([question])
-        return dict(zip(clf.models, clf.proba(E, M, [kind])[0]))
+        return {m: float(v) for m, v in zip(clf.models, clf.proba(E, M, [kind])[0])}
     except Exception:
         return None
 

@@ -62,8 +62,15 @@ def chat(messages: list, threshold: float | None = None, user: str | None = None
         _resolve_silent(ln, user)
         ln.saw(kind)
         mid, explored = ln.choose(kind)
+        table_choice, pref_p = mid, None
+        if config.USE_PREFERENCE and not explored:      # 질문별 선호 분류기. 실패하면 표의 선택을 그대로 쓴다
+            import preference
+            pm, pref_p = preference.pick(question, kind, ln)
+            mid = pm or mid
         d = decide(question, predictor(), 0.0)          # 후보 표(예상 전력·가격) 표시용
-        d.update({"mode": "learn", "kind": kind, "eco_level": ln.eco_level, "explore": explored,
+        d.update({"router": "preference" if pref_p else "table", "table_would_choose": table_choice,
+                  "predicted_acceptance": {m: round(v, 3) for m, v in (pref_p or {}).items()},
+                  "mode": "learn", "kind": kind, "eco_level": ln.eco_level, "explore": explored,
                   "chosen": mid, "chosen_label": _model(mid)["label"], "threshold": 0.0,
                   "ladder": [mid] + ln.escalation(kind, mid), "learner_version": ln.version,
                   "price_router_would_choose": ln.price_router_choice(kind)})
