@@ -1,0 +1,16 @@
+===== api, representation routellm, limits from oof baseline (estimated energy), per 100 questions with retries; limits: accuracy >= price plan - 2 points, cost <= +20% =====
+router                                          first ok  final ok  retries   Wh/100    $ /100   energy   cost    acc
+price-only plan (table)                            80.6%     98.4%     31.7    17.63   0.06704      +0%    +0%   +0.0
+live Auto plan (table)                             78.6%     98.4%     34.2    14.79   0.06649     -16%    -1%   -1.9
+table, per-question objective                      80.9%     98.4%     29.1    15.05   0.06973     -15%    +4%   +0.4
+preference classifier, per-question objective      79.9%     98.4%     30.6    15.42   0.06661     -13%    -1%   -0.7
+always lowest-energy model                         66.7%     98.4%     52.2    11.53   0.05307     -35%   -21%  -13.9
+the classifier starts on a different model from the price-only plan for 59% of questions
+===== local, representation routellm, limits from oof baseline (measured energy), per 100 questions with retries; limits: accuracy >= price plan - 2 points, cost <= +20% =====
+router                                          first ok  final ok  retries   Wh/100    $ /100   energy   cost    acc
+price-only plan (table)                            78.6%     94.8%     47.3    16.48   0.00263      +0%    +0%   +0.0
+live Auto plan (table)                             75.8%     94.8%     50.0    14.65   0.00279     -11%    +6%   -2.8
+table, per-question objective                      76.2%     94.8%     49.7    13.20   0.00277     -20%    +5%   -2.4
+preference classifier, per-question objective      75.3%     94.8%     50.6    12.36   0.00299     -25%   +14%   -3.3
+always lowest-energy model                         68.8%     94.8%     62.8     9.11   0.00565     -45%  +115%   -9.8
+the classifier starts on a different model from the price-only plan for 60% of questions

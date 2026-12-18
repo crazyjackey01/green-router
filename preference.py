@@ -160,14 +160,16 @@ def operating_point(cfg, source="bge"):
     kinds_ = [it["kind"] for it in items]
     Y = [{m: it["m"][m][0] for m in ids} for it in items]
     Ex, Mx = question_features([e[0] for e in extra], source)
-    oof = np.zeros((n, len(ids)))
+    oof, base = np.zeros((n, len(ids))), np.zeros(5)
     for a, b in KFold(5, shuffle=True, random_state=0).split(np.arange(n)):
         c = PreferenceClassifier(ids, **cfg).fit(np.vstack([E[a], Ex]), np.vstack([M[a], Mx]), [kinds_[i] for i in a] + [e[1] for e in extra],
                                                  [Y[i] for i in a] + [e[2] for e in extra])
         oof[b] = c.proba(E[b], M[b], [kinds_[i] for i in b])
+        # the price-only plan is scored the same way: fitted on the other folds, replayed on this one
+        ka = S.knowledge(ds, 0, items=[items[i] for i in a]); pa = dict(ka.plan(0)[0]); fa = max(set(pa.values()), key=list(pa.values()).count)
+        base = base + len(b) * replay(ds, [items[i] for i in b], [pa.get(kinds_[i], fa) for i in b], ka).mean(0)
+    base = base / n
     kl0, kl2 = S.knowledge(ds, 0), S.knowledge(ds, 2)
-    plan0 = dict(kl0.plan(0)[0]); fb = max(set(plan0.values()), key=list(plan0.values()).count)
-    base = replay(ds, items, [plan0.get(k, fb) for k in kinds_], kl0).mean(0)
     c1 = np.array([np.mean([it["m"][m][1] for it in items]) for m in ids]); e1 = np.array([np.mean([it["m"][m][2] for it in items]) for m in ids])
     chain = {k: [[ids.index(x) for x in kl2.escalation(k, m, 2)] for m in ids] for k in set(kinds_)}
     best = None

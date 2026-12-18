@@ -1,0 +1,11 @@
+﻿data,router,first_ok_pct,final_ok_pct,retries_per_100,wh_per_100,usd_per_100,energy_vs_price_pct,cost_vs_price_pct,accuracy_vs_price_points
+api,price-only plan (table),80.6,98.4,31.7,17.627,0.067037,0.0,0.0,0.0
+api,live Auto plan (table),78.6,98.4,34.2,14.789,0.066486,-16.1,-0.8,-1.9
+api,"table, per-question objective",80.9,98.4,29.1,15.05,0.069727,-14.6,4.0,0.4
+api,"preference classifier, per-question objective",79.9,98.4,30.6,15.421,0.066606,-12.5,-0.6,-0.7
+api,always lowest-energy model,66.7,98.4,52.2,11.526,0.053067,-34.6,-20.8,-13.9
+local,price-only plan (table),78.6,94.8,47.3,16.479,0.002631,0.0,0.0,0.0
+local,live Auto plan (table),75.8,94.8,50.0,14.655,0.002791,-11.1,6.1,-2.8
+local,"table, per-question objective",76.2,94.8,49.7,13.205,0.002775,-19.9,5.5,-2.4
+local,"preference classifier, per-question objective",75.3,94.8,50.6,12.364,0.002995,-25.0,13.8,-3.3
+local,always lowest-energy model,68.8,94.8,62.8,9.107,0.005646,-44.7,114.6,-9.8

@@ -23,6 +23,12 @@ from run_preference import load, replay
 CFG = dict(k=12, C=0.1)
 LA = [round(x, 1) for x in np.arange(0, 3.01, 0.1)] + [4, 5, 8]      # finer steps since 18 Dec evening: the coarse grid jumped past good points
 LC = [0, 0.25, 0.5, 1, 2, 4]
+# How the accuracy and cost limits are set inside the training fold:
+#   insample (first version)  the price-only plan replayed on the questions it was fitted to. This flatters the plan by
+#                             about 1.7 points, so the limit was stricter than the eco level intends.
+#   oof (since 18 Dec, 19:30) the price-only plan fitted on one part of the training fold and replayed on the other,
+#                             which is how the candidates themselves are scored.
+BASE = os.environ.get("GR_BASE", "oof")
 SOURCE = os.environ.get("GR_PREF_SOURCE", "bge")      # question representation: bge | routellm | both
 REPEATS, FOLDS, DA, DC = 10, 5, 0.02, 0.20
 
@@ -67,10 +73,16 @@ def run(name):
             chain = {k: [[ids.index(x) for x in kl2.escalation(k, m, 2)] for m in ids] for k in set(kinds)}
             base = replay(ds, tr_items, [plan0.get(it["kind"], fb) for it in tr_items], kl0).mean(0)
             oof_c, oof_t = np.zeros((n, len(ids))), np.zeros((n, len(ids)))
+            base_oof, w_oof = np.zeros(5), 0
             for a, b in KFold(4, shuffle=True, random_state=rep).split(tr):
                 a, b = tr[a], tr[b]
                 c = fit(a); kb = [kinds[i] for i in b]
                 oof_c[b], oof_t[b] = c.proba(Eq[b], Mq[b], kb), c.table_matrix(kb)
+                # the price-only plan scored the same way as the candidates: fitted on one part, replayed on the other
+                ka = S.knowledge(ds, 0, items=[items[i] for i in a]); pa = dict(ka.plan(0)[0]); fa = max(set(pa.values()), key=list(pa.values()).count)
+                base_oof += len(b) * replay(ds, [items[i] for i in b], [pa.get(k, fa) for k in kb], ka).mean(0); w_oof += len(b)
+            if BASE == "oof":
+                base = base_oof / w_oof
             c = fit(tr); kte = [kinds[i] for i in te]
 
             def picks(Pm, idx, la, lc):
@@ -105,7 +117,7 @@ def run(name):
         return (A * w[:, None]).sum(0) / w.sum() * 100
 
     p0 = agg(res[names[0]])
-    print(f"\n===== {name}, representation {SOURCE} ({ds['unit']} energy), per 100 questions with retries; limits: accuracy >= price plan - {DA * 100:.0f} points, cost <= +{DC * 100:.0f}% =====")
+    print(f"\n===== {name}, representation {SOURCE}, limits from {BASE} baseline ({ds['unit']} energy), per 100 questions with retries; limits: accuracy >= price plan - {DA * 100:.0f} points, cost <= +{DC * 100:.0f}% =====")
     print(f"{'router':<46}{'first ok':>10}{'final ok':>10}{'retries':>9}{'Wh/100':>9}{'$ /100':>10}{'energy':>9}{'cost':>7}{'acc':>7}")
     rows = []
     for r in names:
@@ -119,6 +131,6 @@ def run(name):
 
 if __name__ == "__main__":
     rows = run("api") + run("local")
-    with open(os.path.join(HERE, "preference_plan.csv"), "w", encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(HERE, f"preference_plan_{SOURCE}_{BASE}.csv"), "w", encoding="utf-8-sig", newline="") as f:
         cw = csv.writer(f); cw.writerow(["data", "router", "first_ok_pct", "final_ok_pct", "retries_per_100", "wh_per_100", "usd_per_100",
                                          "energy_vs_price_pct", "cost_vs_price_pct", "accuracy_vs_price_points"]); cw.writerows(rows)

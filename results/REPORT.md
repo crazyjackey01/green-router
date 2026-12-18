@@ -284,14 +284,14 @@ The summary and the acceptance-criteria table are in the top-level `README.md`. 
 |---|---|---|
 | Classifier vs table, "picks the preferred model" (fixed before running) | `run_preference.py` | `preference_test.txt` (bge-m3), `preference_test_routellm.txt` (live version) |
 | Same-accuracy trade-off curve (written after the first result) | `run_preference_tradeoff.py` | `preference_tradeoff.txt` |
-| Classifier inside the energy objective, nested | `run_preference_plan.py` | `preference_plan.txt` (bge-m3), `preference_plan_routellm.txt` (live version) |
+| Classifier inside the energy objective, nested | `run_preference_plan.py` | `preference_plan.txt` (bge-m3, first limit), `preference_plan_routellm_insample.txt` (live version, first limit), `preference_plan_routellm_oof.txt` (live version, corrected limit) |
 | Representations: bge-m3, RouteLLM frozen, both, RouteLLM fine-tuned | `run_routellm_adapt.py` | `routellm_adapt.txt`, `routellm_adapt.csv` |
 | Eco factor on and off | `run_eco_ablation.py` | `eco_ablation.txt`, `eco_ablation_diagnosis.txt` (read the caveat) |
 | Learning curve; real-user check | `run_pref_extras.py` | `pref_extras.txt`, `preference_learning_curve.csv` |
 | Hard versus easy questions | `run_hard_questions.py` | `hard_questions.md` |
 | Energy of routing itself | `../measure_overhead.py` | `routing_overhead.csv` |
 
-`preference_plan.csv` holds the latest run of `run_preference_plan.py` (the RouteLLM-based version); the bge-m3 run is kept as text only.
+CSV files are named by representation and limit, e.g. `preference_plan_routellm_oof.csv`; `preference_plan.csv` is the first-limit RouteLLM run.
 
 ## 7. Files changed or added
 

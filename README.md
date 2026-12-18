@@ -40,19 +40,19 @@ All tests replay labelled questions: the router picks a first model, and a wrong
 | # | Criterion | Result |
 |---|---|---|
 | 1 | Classifier selects the user-preferred model ≥5 points more often than the question-type version | **Not met.** Against the table using the same rule: +1.8 points on the API pool (95% interval −1.1 to +4.7), −2.0 on the local pool (−3.3 to −0.9). |
-| 2 | ≥10% less estimated energy than a standard cost/quality router | **Met, with a caveat.** 16.3 Wh per 100 questions against 26.8 for RouteLLM choosing between gpt-4o-mini and gpt-4o (−39%), and 22.1 for gpt-4o-mini and GPT-5.6 Luna (−26%). |
-| 3 | Accuracy no more than 5 points lower, price no more than 15% higher than that router | **Met.** First answers accepted 81.2% against 72.7% and 79.0%; cost 53% and 15% lower. |
-| 4 | Eco factor on gives ≥10% lower CO2 than off | **Met on the local pool (−16.5%, measured). Not met on the API pool:** −8% against the best price-only router. |
+| 2 | ≥10% less estimated energy than a standard cost/quality router | **Met, with a caveat.** 15.4 Wh per 100 questions against 26.8 for RouteLLM choosing between gpt-4o-mini and gpt-4o (−42%), and 22.1 for gpt-4o-mini and GPT-5.6 Luna (−30%). |
+| 3 | Accuracy no more than 5 points lower, price no more than 15% higher than that router | **Met.** First answers accepted 79.9% against 72.7% and 79.0%; cost 56% and 20% lower. |
+| 4 | Eco factor on gives ≥10% lower CO2 than off | **Met after a correction, see note.** Against the best price-only router: −13% on the API pool (accuracy −0.7 points, cost −1%) and −25% on the local pool (measured; accuracy −3.3 points, cost +14%). |
 
 Notes that change how these should be read:
 
 - **Criterion 1.** "Preferred model" was fixed in advance as the lowest-energy model whose answer was accepted. Read literally against the previous live router, the classifier wins by 33 points, but the rule "always start with the smallest model" wins by as much, so that reading proves nothing. The classifier does predict acceptance better than the table (mean AUC 0.68 against 0.55; 0.5 is guessing), yet that has not produced better routing: the table driving the same objective does about as well.
 - **Criteria 2–3.** RouteLLM chooses between two models and Green Router among six, so part of the gap is the larger pool. The two results also come from different random splits of the same questions.
-- **Criterion 4.** One test printed −25% for the API pool. I do not report it: its "eco off" arm turned out dearer and more energy-hungry than a plain price-only plan (`results/eco_ablation_diagnosis.txt`).
+- **Criterion 4.** The first run gave −8% on the API pool, a miss. I then found the accuracy limit was set from the price-only plan's score on its own training questions, which flattered it by about 1.7 points and made the router too cautious. Scoring that plan on unseen questions, as the router is scored, gives −13%. The correction was made after seeing the miss; both runs are in `results/`. A separate on/off test printed −25% for the API pool; I do not use it, because its "eco off" arm was dearer and more energy-hungry than a plain price-only plan (`results/eco_ablation_diagnosis.txt`).
 
 Other results:
 
-- **Routing overhead** (a professor's objection: choosing a model also uses electricity). Metered on the laptop: 0.00003 mWh per question for the table, 0.17 mWh for the classifier, 0.79 mWh per answer for the answer-checker. The router saves about 13 mWh per question against a price-only router on the API pool. Overhead is now added to every request's reported energy. Caveat: laptop measurement set against datacentre estimates.
+- **Routing overhead** (a professor's objection: choosing a model also uses electricity). Metered on the laptop: 0.00003 mWh per question for the table, 0.17 mWh for the classifier, 0.79 mWh per answer for the answer-checker. The router saves about 22 mWh per question against a price-only router on the API pool. Overhead is now added to every request's reported energy. Caveat: laptop measurement set against datacentre estimates.
 - **Harder questions** (another suggestion). Training on hard questions scored 0.05–0.07 AUC higher than on equally many easy ones, but only when tested on hard questions, and it still levelled off. The reverse check had three rejected answers, too few to use. Not confirmed, not refuted (`results/hard_questions.md`).
 - **More labels.** Mean AUC rose from 0.54 to 0.69 between 600 and 1,794 labelled answers, and was nearly flat over the last step.
 - **Representations.** bge-m3 embeddings, RouteLLM frozen, both together, and RouteLLM fine-tuned all reached 0.68–0.69. Fine-tuning added nothing.
@@ -85,7 +85,8 @@ Not yet done: a human check of the AI judge's verdicts. 25 are prepared.
 - Users are simulated from labels; the simulation assumes every wrong answer is retried. Real usage is 13 requests.
 - Energy for hosted models is estimated from guessed model sizes. Measured energy is laptop energy, and one 12B model ran mostly on CPU there.
 - CO2 and water are fixed multiples of energy: PUE 1.15, 0.4173 kg CO2/kWh (Korea, 2023), 0.36 L/kWh (US average).
-- On the API pool the eco and price-only routers differ mainly on reasoning questions.
+- The table driving the same objective matches the classifier, so the gain over a price-only router comes from the energy objective, not from per-question prediction.
+- On the local pool the corrected setting lost 3.3 points of first-answer accuracy, more than the 2 it aims for.
 - 249 and 250 questions; some kinds have under 20.
 - The results scripts need data that is not in the repository.
 
