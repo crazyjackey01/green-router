@@ -22,6 +22,7 @@ from preference import PreferenceClassifier, choose, question_features
 
 CONFIGS = [dict(k=24, C=0.3), dict(k=12, C=0.1), dict(use_embedding=False, C=0.3)]
 TAUS = [0.4, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]
+SOURCE = os.environ.get("GR_PREF_SOURCE", "bge")      # question representation: bge | routellm | both
 REPEATS, FOLDS = 10, 5
 
 
@@ -61,11 +62,11 @@ def run(name):
     ds, texts, extra = load(name)
     items, ids = ds["items"], [m["id"] for m in ds["models"]]
     n = len(items)
-    E, M = question_features(texts)
+    E, M = question_features(texts, SOURCE)
     kinds = [it["kind"] for it in items]
     Y = [{m: it["m"][m][0] for m in ids} for it in items]
     if extra:
-        Ex, Mx = question_features([e[0] for e in extra]); kx = [e[1] for e in extra]; Yx = [e[2] for e in extra]
+        Ex, Mx = question_features([e[0] for e in extra], SOURCE); kx = [e[1] for e in extra]; Yx = [e[2] for e in extra]
     rl = np.array([P.routellm_probs(t)[0] for t in texts]) if name == "api" else None   # RouteLLM: P(strong model wins)
 
     def fit(cfg, tr):

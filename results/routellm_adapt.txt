@@ -1,0 +1,15 @@
+249 test-eligible questions, 300 training-only; representations ready
+fold 1/5 fine-tuned in 212s
+fold 2/5 fine-tuned in 176s
+fold 3/5 fine-tuned in 191s
+fold 4/5 fine-tuned in 175s
+fold 5/5 fine-tuned in 184s
+held-out AUC per model, then routing result per 100 questions with retries (energy estimated)
+estimates from           mid_api gptoss120 flashlite      luna     large     terra   mean | first ok      Wh        $  energy   cost    acc
+table                       0.60      0.62      0.53      0.46      0.60      0.47   0.55 |    81.1%   14.53  0.06902    -18%    +3%   +0.8
+bge-m3                      0.73      0.74      0.63      0.59      0.72      0.73   0.69 |    81.4%   14.81  0.06681    -16%    +0%   +1.1
+RouteLLM frozen             0.72      0.73      0.63      0.58      0.74      0.68   0.68 |    79.7%   14.69  0.06456    -17%    -3%   -0.7
+both                        0.72      0.73      0.63      0.58      0.74      0.70   0.68 |    79.9%   15.07  0.06641    -15%    -1%   -0.4
+price-only plan                                                                           |    80.3%   17.66  0.06678     +0%    +0%   +0.0
+live Auto plan                                                                            |    77.6%   14.89  0.06692    -16%    +0%   -2.7
+RouteLLM fine-tuned         0.69      0.73      0.62      0.63      0.75      0.65   0.68 |    76.3%   12.67  0.05774    -28%   -14%   -4.0

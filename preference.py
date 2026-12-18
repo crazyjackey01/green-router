@@ -11,7 +11,7 @@ Training labels are preferences: 1 = the answer was accepted (judged sufficient,
 Routing rule (choose): the lowest-energy model whose predicted acceptance is at least `tau`;
 if none reaches it, the model with the highest prediction.
 
-  python preference.py train     fit on all labels + logged user reactions -> data/preference.joblib
+  python preference.py train [routellm|bge|both]   fit on all labels + logged user reactions -> data/preference.joblib
   python preference.py show "question text"
 """
 import os
@@ -145,7 +145,7 @@ def route(p, kind, ln, la, lc):
     return best
 
 
-def operating_point(cfg):
+def operating_point(cfg, source="bge"):
     """Choose la, lc on out-of-fold predictions over the fully labelled questions: lowest energy such that first-answer
     accuracy is within 2 points of the price-only plan and cost within +20% (the Auto eco level)."""
     sys.path.insert(0, os.path.join(HERE, "results"))
@@ -156,10 +156,10 @@ def operating_point(cfg):
     ds, texts, extra = load("api")
     items, ids = ds["items"], [m["id"] for m in ds["models"]]
     n = len(items)
-    E, M = question_features(texts)
+    E, M = question_features(texts, source)
     kinds_ = [it["kind"] for it in items]
     Y = [{m: it["m"][m][0] for m in ids} for it in items]
-    Ex, Mx = question_features([e[0] for e in extra])
+    Ex, Mx = question_features([e[0] for e in extra], source)
     oof = np.zeros((n, len(ids)))
     for a, b in KFold(5, shuffle=True, random_state=0).split(np.arange(n)):
         c = PreferenceClassifier(ids, **cfg).fit(np.vstack([E[a], Ex]), np.vstack([M[a], Mx]), [kinds_[i] for i in a] + [e[1] for e in extra],
@@ -207,16 +207,18 @@ def training_data():
     return Q, kinds_, Y, W, n_labels
 
 
-def train(tau=None):
+def train(tau=None, source="routellm"):
+    """source "routellm" (default): built on RouteLLM's router, kept frozen. Same held-out accuracy as the bge-m3
+    embedding (results/routellm_adapt.txt), a quarter of the routing energy, and no embedding server needed."""
     import joblib
     import config
     Q, kinds_, Y, W, n_labels = training_data()
-    E, M = question_features(Q)
+    E, M = question_features(Q, source)
     cfg = dict(k=12, C=0.1)          # the configuration the training folds chose in results/run_preference.py
-    clf = PreferenceClassifier(config.LEARN_POOL, **cfg).fit(E, M, kinds_, Y, W)
+    clf = PreferenceClassifier(config.LEARN_POOL, source=source, **cfg).fit(E, M, kinds_, Y, W)
     if tau is not None:
         clf.tau = tau
-    clf.la, clf.lc, clf.operating = operating_point(cfg)
+    clf.la, clf.lc, clf.operating = operating_point(cfg, source)
     joblib.dump(clf, PATH)
     print(f"operating point: la={clf.la}, lc={clf.lc}, out-of-fold check {clf.operating}")
     print(f"trained on {len(Q)} questions ({n_labels} labelled, {len(Q) - n_labels} user reactions), {clf.n_rows} (question, model) pairs -> {PATH}")
@@ -254,7 +256,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "train":
         import preference           # so the saved object is importable elsewhere
-        preference.train()
+        preference.train(source=sys.argv[2] if len(sys.argv) > 2 else "routellm")
     elif cmd == "show":
         import kinds as K
         q = sys.argv[2]

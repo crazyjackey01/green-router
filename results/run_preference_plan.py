@@ -21,7 +21,9 @@ from preference import PreferenceClassifier, question_features
 from run_preference import load, replay
 
 CFG = dict(k=12, C=0.1)
-LA, LC = [0, 0.25, 0.5, 1, 1.5, 2, 3, 5, 8], [0, 0.5, 1, 2, 4]
+LA = [round(x, 1) for x in np.arange(0, 3.01, 0.1)] + [4, 5, 8]      # finer steps since 18 Dec evening: the coarse grid jumped past good points
+LC = [0, 0.25, 0.5, 1, 2, 4]
+SOURCE = os.environ.get("GR_PREF_SOURCE", "bge")      # question representation: bge | routellm | both
 REPEATS, FOLDS, DA, DC = 10, 5, 0.02, 0.20
 
 
@@ -39,11 +41,11 @@ def run(name):
     ds, texts, extra = load(name)
     items, ids = ds["items"], [m["id"] for m in ds["models"]]
     n = len(items)
-    Eq, Mq = question_features(texts)
+    Eq, Mq = question_features(texts, SOURCE)
     kinds = [it["kind"] for it in items]
     Y = [{m: it["m"][m][0] for m in ids} for it in items]
     if extra:
-        Ex, Mx = question_features([e[0] for e in extra]); kx = [e[1] for e in extra]; Yx = [e[2] for e in extra]
+        Ex, Mx = question_features([e[0] for e in extra], SOURCE); kx = [e[1] for e in extra]; Yx = [e[2] for e in extra]
 
     def fit(tr):
         Et, Mt, kt, Yt = Eq[tr], Mq[tr], [kinds[i] for i in tr], [Y[i] for i in tr]
@@ -103,7 +105,7 @@ def run(name):
         return (A * w[:, None]).sum(0) / w.sum() * 100
 
     p0 = agg(res[names[0]])
-    print(f"\n===== {name} ({ds['unit']} energy), per 100 questions with retries; limits: accuracy >= price plan - {DA * 100:.0f} points, cost <= +{DC * 100:.0f}% =====")
+    print(f"\n===== {name}, representation {SOURCE} ({ds['unit']} energy), per 100 questions with retries; limits: accuracy >= price plan - {DA * 100:.0f} points, cost <= +{DC * 100:.0f}% =====")
     print(f"{'router':<46}{'first ok':>10}{'final ok':>10}{'retries':>9}{'Wh/100':>9}{'$ /100':>10}{'energy':>9}{'cost':>7}{'acc':>7}")
     rows = []
     for r in names:

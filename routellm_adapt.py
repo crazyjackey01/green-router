@@ -32,10 +32,14 @@ def _key(t):
 
 
 def _load():
+    """The RouteLLM router, loaded once and shared with predictors.py (which uses its output probabilities)."""
     global _enc
     if _enc is None:
-        from transformers import AutoModelForSequenceClassification, AutoTokenizer
-        _enc = (AutoTokenizer.from_pretrained(DIR), AutoModelForSequenceClassification.from_pretrained(DIR).eval())
+        import predictors as P
+        if P._bert is None:
+            from transformers import AutoModelForSequenceClassification, AutoTokenizer
+            P._bert = (AutoTokenizer.from_pretrained(DIR), AutoModelForSequenceClassification.from_pretrained(DIR).eval())
+        _enc = P._bert
     return _enc
 
 
@@ -45,7 +49,8 @@ def _pool(hidden, mask):
 
 
 def encode(texts, batch=16):
-    """Frozen RouteLLM router -> [n, 771]: mean-pooled last layer (768) + its three output probabilities. Cached on disk."""
+    """Frozen RouteLLM router -> [n, 771]: mean-pooled last layer (768) + its three output probabilities.
+    Cached on disk when called on a batch (experiments); a single live question is computed and not stored."""
     import torch
     cache = dict(np.load(FEATS)) if os.path.exists(FEATS) else {}
     todo = [t for t in dict.fromkeys(texts) if _key(t) not in cache]
@@ -59,7 +64,8 @@ def encode(texts, batch=16):
             feats = torch.cat([_pool(out.hidden_states[-1], x["attention_mask"]), torch.softmax(out.logits, -1)], 1).numpy()
             for t, f in zip(chunk, feats):
                 cache[_key(t)] = f.astype(np.float32)
-        np.savez(FEATS, **cache)
+        if len(todo) >= 8:
+            np.savez(FEATS, **cache)
     return np.array([cache[_key(t)] for t in texts], dtype=float)
 
 
