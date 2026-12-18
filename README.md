@@ -75,18 +75,19 @@ What was kept was checked by:
 - trivial baselines beside every result, which is how the criterion 1 problem was found;
 - answer keys instead of an AI judge wherever available;
 - investigating results that looked too good (the eco test, a column of the hard-question test);
-- unit tests of the routing rule.
+- unit tests of the routing rule;
+- running these instructions on a fresh clone.
 
-Not yet done: a human check of the AI judge's verdicts. 25 are prepared.
+Not done: a human check of the AI judge's verdicts.
 
 ## Known limitations and unresolved failures
 
 - Criterion 1 failed. Per-question prediction improves ranking but not routing at this data size.
-- Users are simulated from labels; the simulation assumes every wrong answer is retried. Real usage is 13 requests.
+- Users are simulated from labels, assuming every wrong answer is retried. Real usage is 13 requests.
 - Hosted-model energy is estimated from guessed model sizes. Measured energy is laptop energy; one 12B model ran mostly on CPU.
-- CO2 and water are fixed multiples of energy: PUE 1.15, 0.4173 kg CO2/kWh (Korea, 2023), 0.36 L/kWh (US average).
+- CO2 and water are fixed multiples of energy (PUE 1.15, 0.4173 kg CO2/kWh, 0.36 L/kWh).
 - The table driving the same objective matches the classifier, so the gain over a price-only router comes from the energy objective, not from per-question prediction.
 - On the local pool the corrected setting lost 3.3 points of first-answer accuracy, more than the 2 it aims for.
 - Small samples: 249 and 250 questions.
 
-Detailed tables: `results/REPORT.md`.
+Details: `results/REPORT.md`.
