@@ -33,7 +33,8 @@ OPENAI_API_KEY = (os.environ.get("OPENROUTER_API_KEY", "") if VIA_OPENROUTER els
     or os.environ.get("OPENAI_API_KEY", "")
 API_PREFIX = "openai/" if VIA_OPENROUTER else ""
 
-DB_PATH = os.environ.get("GR_DB", "green_router.db")
+# Mock mode (fake model replies) never writes to the real request log or the real learned state.
+DB_PATH = os.environ.get("GR_DB", "mock_green_router.db" if MOCK else "green_router.db")
 SEED_PATH = os.path.join(os.path.dirname(__file__), "data", "seed_questions.csv")
 # feedback.py retrain 이 만드는 학습 데이터 (라벨 + 재요청 신호). 있으면 분류기가 이걸로 학습한다.
 TRAIN_PATH = os.path.join(os.path.dirname(__file__), "data", "train.csv")
@@ -125,7 +126,8 @@ MODE = os.environ.get("GR_MODE", "ladder")           # learn(학습 라우터) |
 
 # ---- 학습 모드 (GR_MODE=learn): 질문 종류별로 정확도·비용·전력을 배우며, 가격과 전력을 함께 보고 고른다 (learner.py).
 LEARN_POOL = ["mid_api", "gptoss120", "flashlite", "luna", "large", "terra"]    # 후보 모델. 기준 모델은 BASELINE_ID
-ROUTER_STATE_PATH = os.path.join(os.path.dirname(__file__), "data", "router_state.json")
+ROUTER_STATE_PATH = os.environ.get("GR_STATE") or os.path.join(
+    os.path.dirname(__file__), "data", "mock_router_state.json" if MOCK else "router_state.json")
 AUTO_ECO_LEVEL = 2                                    # '자동'이 뜻하는 단계 (재생 실험으로 정한 기본값)
 _lvl = os.environ.get("GR_ECO_LEVEL", "auto")        # auto | 0(가격만) | 1 | 2 | 3 | 4(전력 최우선)
 ECO_LEVEL = AUTO_ECO_LEVEL if _lvl == "auto" else int(_lvl)

@@ -55,13 +55,6 @@ def log(question, decision, in_tokens, out_tokens, actual_wh, wh_source, user=No
         return cur.lastrowid
 
 
-def mark_escalated(request_id: int, extra_wh: float):
-    """'고성능 모델로 다시 답변'이 눌렸을 때: 재요청 표시 + 추가로 쓴 전력을 더한다."""
-    with conn() as c:
-        c.execute("UPDATE requests SET escalated = 1, actual_wh = actual_wh + ? WHERE id = ?",
-                  (extra_wh, request_id))
-
-
 def rows(limit: int = 1000):
     with conn() as c:
         return [dict(r) for r in c.execute("SELECT * FROM requests ORDER BY id DESC LIMIT ?", (limit,))]

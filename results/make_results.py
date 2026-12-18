@@ -1,6 +1,6 @@
 """결과 표(CSV)와 그래프(PNG)를 라벨 데이터에서 다시 만든다.   python results/make_results.py
 전력은 모두 EcoLogits 추정값(측정 아님). 품질은 심판(Claude Sonnet) 판정. 사다리 수치는 라벨 재생(시뮬레이션)."""
-import csv, json, os, random, sys
+import csv, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(os.path.join(os.path.dirname(__file__), ".."))
 import config, ladder

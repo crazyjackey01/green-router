@@ -11,7 +11,6 @@ subtracted) while it does only the router's own work, with caches bypassed:
 """
 import csv, json, os, shutil, time, warnings
 warnings.filterwarnings("ignore")
-import numpy as np
 import requests
 
 import config, kinds, learning, preference

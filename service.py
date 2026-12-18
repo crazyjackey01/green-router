@@ -9,7 +9,7 @@ import kinds
 import ladder
 import learning
 from energy import footprint, saving, wh_for
-from router import QualityPredictor, decide, detect_task
+from router import QualityPredictor, decide
 
 _predictor = None
 

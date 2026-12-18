@@ -3,7 +3,6 @@
   python learning.py build     라벨 데이터로 초기 상태를 만들어 data/router_state.json 에 저장 (웜 스타트)
   python learning.py show      지금 상태: 종류별로 어떤 모델을 고르는지, 가격 라우터라면 무엇을 골랐을지
 """
-import csv
 import os
 import sys
 import threading

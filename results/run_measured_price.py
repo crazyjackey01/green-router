@@ -10,9 +10,7 @@ import csv, json, os, random, sys, warnings
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-import numpy as np
 import simulate_learning as S
-from energy import footprint
 
 ds = S.local_dataset(k=6, models=S.PRICED_LOCAL, name="local_priced")
 items, ids = ds["items"], [m["id"] for m in ds["models"]]

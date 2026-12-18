@@ -25,7 +25,6 @@ import os
 import random
 import statistics as st
 import sys
-import tempfile
 
 import backends
 import config

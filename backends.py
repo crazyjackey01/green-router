@@ -14,7 +14,7 @@ STYLES = {"concise": CONCISE, "sufficient": SUFFICIENT}
 def _mock(model: dict, messages: list, max_tokens: int) -> dict:
     if model["id"] == "judge":   # 심판은 YES/NO 형식으로 답해야 한다 (MOCK 에서는 의미 없는 값)
         return {"text": "NO\n[MOCK 심판]", "out_tokens": 5, "truncated": False, "in_tokens": 0}
-    words = max(20, int(max_tokens * (0.5 + 0.1 * model["tier"])))
+    words = max(20, int(min(max_tokens, 400) * (0.5 + 0.1 * model["tier"])))   # capped: some models allow 3000 tokens for reasoning
     text = f"[MOCK {model['id']}] " + "예시 응답 " * (words // 3)
     return {"text": text, "out_tokens": words, "truncated": False, "in_tokens": sum(len(m["content"]) for m in messages) // 2}
 

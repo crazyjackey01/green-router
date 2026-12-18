@@ -13,7 +13,7 @@ that choice used these questions, which slightly favours bge-m3).
 
   python results/run_routellm_adapt.py [--folds 5] [--epochs 4] [--no-finetune]
 """
-import argparse, csv, json, os, sys, time, warnings
+import argparse, csv, os, sys, time, warnings
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))

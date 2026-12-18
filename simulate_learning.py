@@ -19,8 +19,8 @@ import numpy as np
 
 warnings.filterwarnings("ignore")
 import config
-from energy import footprint, wh_for
-from learner import LEVELS, Learner
+from energy import wh_for
+from learner import Learner
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUTO = 2

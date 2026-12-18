@@ -23,14 +23,15 @@ RouteLLM asks "is the strong model needed?" for two models. This project reuses 
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 
-.venv/bin/python tests/test_preference.py     # six checks, no model or key needed
-GR_MOCK=1 .venv/bin/python demo.py            # whole flow with fake model replies
-.venv/bin/python results/criteria.py          # each acceptance criterion and its result
+.venv/bin/python tests/test_preference.py     # classifier and routing rule
+GR_MOCK=1 .venv/bin/python demo.py            # whole flow, fake replies
+.venv/bin/python tests/test_service_mock.py   # request, retry, feedback
+.venv/bin/python results/criteria.py          # each criterion's result
 ```
 
-For real answers, create `.env` with `OPENAI_BASE_URL`, `OPENAI_API_KEY` (an OpenRouter key works), `GR_MODE=learn`, `GR_USE_PREFERENCE=1`, then `./serve.sh` and open http://localhost:8000.
+A fresh clone runs the older fixed-ladder mode, classifier off. For real answers, create `.env` with `OPENAI_BASE_URL`, `OPENAI_API_KEY` `GR_MODE=learn`, `GR_USE_PREFERENCE=1`, then `./serve.sh` and open http://localhost:8000.
 
-**Not in the repository:** RouteLLM's weights (download `routellm/bert_gpt4_augmented` into `data/cache/routellm_bert`), the trained classifier, the request log, raw model answers, and the public benchmark samples (redistribution terms unchecked). The experiment scripts in `results/` therefore do not rerun from a fresh clone; their outputs are committed beside them.
+**Not in the repository:** RouteLLM's weights (download `routellm/bert_gpt4_augmented` into `data/cache/routellm_bert`), the trained classifier, the request log, raw model answers, and the public benchmark samples (redistribution terms unchecked). So the experiment scripts in `results/` do not rerun from a clone; their outputs are committed beside them.
 
 ## Acceptance criteria and results
 
@@ -75,8 +76,8 @@ What was kept was checked by:
 - trivial baselines beside every result, which is how the criterion 1 problem was found;
 - answer keys instead of an AI judge wherever available;
 - investigating results that looked too good (the eco test, a column of the hard-question test);
-- unit tests of the routing rule;
-- running these instructions on a fresh clone.
+- unit and end-to-end tests;
+- a fresh-clone run of these instructions.
 
 Not done: a human check of the AI judge's verdicts.
 
