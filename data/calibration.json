@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-02",
+ "predictor": "meta+routellm",
+ "ladder": [
+  "mid_api",
+  "flashlite",
+  "luna",
+  "terra"
+ ],
+ "skip_below": 0.4,
+ "judge": "anthropic/claude-sonnet-5.5",
+ "n_judge_labelled": 549,
+ "n_usage_examples": 17,
+ "n_usage_retries": 3,
+ "labels_per_model": {
+  "small": 100,
+  "mid_local": 100,
+  "mid_api": 564,
+  "gemma27": 100,
+  "gptoss120": 249,
+  "flashlite": 551,
+  "luna": 249,
+  "terra": 249
+ },
+ "oof_no_skip": {
+  "n": 249,
+  "correct": 0.9839357429718876,
+  "quality_kept": 1.183574879227053,
+  "energy_saving": 0.7912281293288506,
+  "retries_per_100": 46.1847389558233,
+  "first_answer_correct": 0.6666666666666666,
+  "skipped_share": 0.0,
+  "wasted_share_of_used": 0.22725187674539066
+ },
+ "oof_chosen": {
+  "n": 249,
+  "correct": 0.9839357429718876,
+  "quality_kept": 1.183574879227053,
+  "energy_saving": 0.7852441194215555,
+  "retries_per_100": 37.75100401606426,
+  "first_answer_correct": 0.714859437751004,
+  "skipped_share": 0.13654618473895583,
+  "wasted_share_of_used": 0.21446225673386418
+ },
+ "note": "oof_* 는 심판 라벨에 대한 교차검증 재생 결과(사용자가 틀린 답마다 재요청한다고 가정). 전력은 EcoLogits 추정값."
+}

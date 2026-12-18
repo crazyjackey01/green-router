@@ -20,6 +20,8 @@ data/*
 !data/questions.csv
 !data/make_questions.py
 !data/labeled_v2.csv
+!data/seed_questions.csv
+!data/calibration.json
 
 # working files
 results/BRIEF_for_claude_old_0212.md
