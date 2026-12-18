@@ -1,0 +1,28 @@
+===== api: 249 fully labelled questions + 300 training-only questions (2 models labelled), 6 models, estimated energy; 5-fold x 10 repeats =====
+configuration chosen inside training folds: [0, 50, 0] of [{'k': 24, 'C': 0.3}, {'k': 12, 'C': 0.1}, {'use_embedding': False, 'C': 0.3}]
+tau chosen (median): classifier 0.40, table 0.40
+router                               picks preferred  first ok  final ok  retries   Wh/100    $ /100
+preference classifier                          69.3%     70.8%     98.4%     42.2    11.51   0.05364
+question-type table                            67.4%     66.7%     98.4%     51.9    11.80   0.05391
+live Auto plan (table)                         35.9%     79.1%     98.4%     34.5    15.00   0.06695
+price-only plan (table)                        22.4%     79.9%     98.4%     32.5    18.42   0.06914
+always lowest-energy model                     67.8%     66.7%     98.4%     51.9    11.74   0.05341
+always reference model                          0.7%     83.1%     98.4%     25.4    35.05   0.20922
+RouteLLM mini/gpt-4o, 20% strong               52.1%     69.0%     98.4%     48.2    18.31   0.09753
+RouteLLM mini/gpt-4o, 50% strong               33.3%     72.7%     98.4%     42.1    26.78   0.15020
+RouteLLM mini/gpt-4o, 80% strong               16.4%     80.6%     98.4%     29.1    30.79   0.18122
+RouteLLM mini/Luna, 50% strong                 35.3%     79.0%     98.4%     35.7    22.12   0.08297
+criterion 1: classifier picks the preferred model +1.8 points vs the table (95% interval -1.1 to +4.7; 245 questions with a preferred model, 4 with none)
+per-model AUC on held-out questions (classifier / table): mid_api 0.73/0.60, gptoss120 0.73/0.62, flashlite 0.63/0.53, luna 0.58/0.38, large 0.74/0.60, terra 0.68/0.49
+===== local: 250 fully labelled questions, 5 models, measured energy; 5-fold x 10 repeats =====
+configuration chosen inside training folds: [0, 13, 37] of [{'k': 24, 'C': 0.3}, {'k': 12, 'C': 0.1}, {'use_embedding': False, 'C': 0.3}]
+tau chosen (median): classifier 0.40, table 0.40
+router                               picks preferred  first ok  final ok  retries   Wh/100    $ /100
+preference classifier                          70.6%     68.3%     94.8%     63.0     9.26   0.00559
+question-type table                            72.6%     68.8%     94.8%     62.4     9.03   0.00563
+live Auto plan (table)                          6.2%     76.1%     94.8%     50.0    14.68   0.00277
+price-only plan (table)                         4.3%     78.7%     94.8%     47.5    16.96   0.00265
+always lowest-energy model                     72.6%     68.8%     94.8%     62.4     9.03   0.00563
+always reference model                          1.3%     82.8%     94.8%     44.6    24.16   0.00364
+criterion 1: classifier picks the preferred model -2.0 points vs the table (95% interval -3.3 to -0.9; 237 questions with a preferred model, 13 with none)
+per-model AUC on held-out questions (classifier / table): llama3.2:3b 0.62/0.50, gemma3:4b 0.65/0.59, llama3.1:8b 0.59/0.53, mistral-nemo 0.65/0.62, gemma3:12b 0.58/0.47

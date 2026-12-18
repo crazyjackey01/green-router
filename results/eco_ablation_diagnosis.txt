@@ -1,0 +1,5 @@
+in-fold price-only table plan: first ok 82.3%  Wh/100 17.32  $/100 0.06550   (limit: first ok >= 80.3%)
+eco off: {'feasible': 15} | la median 1.0, range 0.2-1.3 | in-fold first ok 81.6% Wh 20.72 $ 0.08228
+         starts: mid_api 39%, luna 32%, flashlite 24%, gptoss120 3%
+eco on : {'feasible': 15} | la median 1.8, range 1.2-5 | in-fold first ok 80.9% Wh 15.35 $ 0.06740
+         starts: flashlite 57%, mid_api 33%, luna 8%

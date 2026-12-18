@@ -1,0 +1,13 @@
+1. learning curve (mean AUC over six models, held-out questions)
+    0 fully labelled + 300 two-model questions ( 600 labelled answers): classifier 0.541, table 0.509
+   25 fully labelled + 300 two-model questions ( 750 labelled answers): classifier 0.595, table 0.515
+   50 fully labelled + 300 two-model questions ( 900 labelled answers): classifier 0.652, table 0.543
+  100 fully labelled + 300 two-model questions (1200 labelled answers): classifier 0.662, table 0.551
+  150 fully labelled + 300 two-model questions (1500 labelled answers): classifier 0.686, table 0.541
+  199 fully labelled + 300 two-model questions (1794 labelled answers): classifier 0.690, table 0.542
+
+2. real users (requests logged from other people; test accounts left out)
+  13 requests first answered by gpt-4o-mini: 3 retried, 8 marked good enough, 3 no reaction
+  predicted acceptance of gpt-4o-mini, retried                            n= 3: mean 0.75  (values 0.67, 0.76, 0.82)
+  predicted acceptance of gpt-4o-mini, marked good enough (not retried)   n= 7: mean 0.73  (values 0.62, 0.65, 0.69, 0.73, 0.76, 0.84, 0.84)
+  predicted acceptance of gpt-4o-mini, no reaction                        n= 3: mean 0.75  (values 0.71, 0.73, 0.82)

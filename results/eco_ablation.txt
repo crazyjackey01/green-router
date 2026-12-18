@@ -1,0 +1,15 @@
+
+===== api, representation routellm (estimated energy), per 100 questions with retries =====
+classifier with     first ok  final ok  retries      Wh   CO2 g         $
+eco factor off         81.4%     98.4%     32.5   21.16   10.15   0.08344
+eco factor on          80.8%     98.4%     29.6   15.83    7.60   0.06855
+eco on vs off: energy and CO2 -25.2%, cost -17.8%, first-answer accuracy -0.6 points; different starting model on 39% of questions
+
+===== local, representation routellm (measured energy), per 100 questions with retries =====
+classifier with     first ok  final ok  retries      Wh   CO2 g         $
+eco factor off         77.7%     94.8%     49.2   16.72    8.02   0.00246
+eco factor on          77.3%     94.8%     48.9   13.96    6.70   0.00257
+eco on vs off: energy and CO2 -16.5%, cost +4.1%, first-answer accuracy -0.4 points; different starting model on 51% of questions
+
+NOTE: do not quote the API -25.2% on its own. The eco-off arm there is dearer ($0.083) and more energy-hungry (21.2 Wh) than the
+price-only table plan from the same data ($0.067, 17.6 Wh). Against that plan the classifier saves 8% energy. See run_eco_ablation.py.

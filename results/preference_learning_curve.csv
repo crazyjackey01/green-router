@@ -1,0 +1,7 @@
+﻿fully_labelled_training_questions,labelled_answers,classifier_mean_auc,table_mean_auc
+0,600,0.541,0.509
+25,750,0.595,0.515
+50,900,0.652,0.543
+100,1200,0.662,0.551
+150,1500,0.686,0.541
+199,1794,0.69,0.542
