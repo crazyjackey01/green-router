@@ -2,11 +2,9 @@
 
 An LLM router that chooses, for each question, which model should answer it, weighing three things together: how likely the user is to accept the answer, the price, and the energy the answer uses. Ordinary routers weigh the first two only.
 
-> Draft written with Claude Code on 18 Dec 2026 from the experiment outputs in `results/`. Numbers are copied from those files.
-
 ## Purpose and intended user
 
-Students and small teams who already use several LLMs through one API and want lower energy use and cost without worse answers. They point their existing OpenAI-style calls at Green Router; nothing else changes except a "not enough, try a stronger model" button under each answer.
+Students and small teams who use several LLMs through one API and want lower energy use and cost without worse answers. They point their OpenAI-style calls at Green Router; the only visible change is a "not enough, try a stronger model" button under each answer.
 
 ## The agent
 
@@ -52,17 +50,17 @@ Notes that change how these should be read:
 
 Other results:
 
-- **Routing overhead** (a professor's objection: choosing a model also uses electricity). Metered on the laptop: 0.00003 mWh per question for the table, 0.17 mWh for the classifier, 0.79 mWh per answer for the answer-checker. The router saves about 22 mWh per question against a price-only router on the API pool. Overhead is now added to every request's reported energy. Caveat: laptop measurement set against datacentre estimates.
+- **Routing overhead** (a professor's objection: choosing a model also uses electricity). Metered on the laptop: 0.00003 mWh per question for the table, 0.17 mWh for the classifier, 0.79 mWh per answer for the answer-checker. The router saves about 22 mWh per question against a price-only router on the API pool. Overhead is now added to every request's reported energy. Caveat: laptop measurement against datacentre estimates.
 - **Harder questions** (another suggestion). Training on hard questions scored 0.05–0.07 AUC higher than on equally many easy ones, but only when tested on hard questions, and it still levelled off. The reverse check had three rejected answers, too few to use. Not confirmed, not refuted (`results/hard_questions.md`).
-- **More labels.** Mean AUC rose from 0.54 to 0.69 between 600 and 1,794 labelled answers, and was nearly flat over the last step.
-- **Representations.** bge-m3 embeddings, RouteLLM frozen, both together, and RouteLLM fine-tuned all reached 0.68–0.69. Fine-tuning added nothing.
+- **More labels.** Mean AUC rose from 0.54 to 0.69 between 600 and 1,794 labelled answers, nearly flat at the end.
+- **Representations.** bge-m3, RouteLLM frozen, both, and RouteLLM fine-tuned all reached 0.68–0.69.
 - **Real users.** 13 logged requests from other people. The classifier's predictions did not separate retried answers (mean 0.75, n=3) from accepted ones (0.73, n=7).
 
 ## Work process
 
 - **1–3 Dec.** Labelling pipeline, a fixed ladder of models, then the learning table, with replay experiments to check each. Local models were metered to get measured energy.
 - **18 Dec.** Version control started here, with a snapshot commit; earlier work has no history. Then, in order: the preference classifier; a test fixed before looking at results; two follow-up tests once that test proved uninformative; routing-overhead metering; the RouteLLM-based version; the eco on/off test. Each step is its own commit.
-- Tests were written before their results were known. Follow-up tests written after seeing a result say so in their headers.
+- Follow-up tests written after seeing a result say so in their headers.
 
 ## AI systems used and how the output was checked
 
