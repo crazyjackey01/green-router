@@ -86,7 +86,13 @@ def chat(messages: list, threshold: float | None = None, user: str | None = None
     d["style"] = random.choice(["concise", "sufficient"]) if config.STYLE == "ab" else config.STYLE
     m = _model(d["chosen"])
     out = backends.call(m, messages, m.get("max_out", config.SAFETY_MAX_TOKENS), style=d["style"])
-    actual_wh = wh_for(m, out["out_tokens"])
+    model_wh = wh_for(m, out["out_tokens"])
+    # 라우팅 자체의 전력도 사용량에 넣는다 (실측값, config.ROUTER_OVERHEAD_WH).
+    oh = config.ROUTER_OVERHEAD_WH
+    router_wh = (oh["table"] + (oh["preference"] if d.get("router") == "preference" else 0.0)
+                 + (oh["checker"] if config.USE_CHECKER else 0.0)) if learn else 0.0
+    d["router_overhead_wh"] = router_wh
+    actual_wh = model_wh + router_wh
     cost = learning.cost_of(m["id"], out["in_tokens"], out["out_tokens"])
     base_cost = learning.baseline_cost(out["in_tokens"], config.TASKS[d["task"]]["baseline_tokens"])
     source = "measured" if m["measured"] else "estimated"
@@ -94,7 +100,7 @@ def chat(messages: list, threshold: float | None = None, user: str | None = None
     db.set_fields(rid, kind=kind, explore=int(explored), cost_usd=cost, baseline_cost_usd=base_cost,
                   learner_version=ln.version if ln else None, answer=out["text"] if learn else None)
     if learn:
-        ln.observe_usage(kind, m["id"], cost, actual_wh)
+        ln.observe_usage(kind, m["id"], cost, model_wh)     # 표에는 모델의 전력만 (라우팅 전력은 모델과 무관)
         learning.save()
     return {"request_id": rid, "text": out["text"], "decision": d,
             "usage": {"in_tokens": out["in_tokens"], "out_tokens": out["out_tokens"]},

@@ -32,17 +32,26 @@ def _logit(p):
     return np.log(p / (1 - p))
 
 
-def question_features(questions):
-    """(embedding matrix, structure-feature matrix). Embeddings come from the local bge-m3 cache/server."""
+def question_features(questions, source="bge"):
+    """(representation matrix, structure-feature matrix) for a list of questions.
+    source: "bge"      meaning embedding from bge-m3 (local Ollama server)
+            "routellm" internal representation of RouteLLM's router, kept frozen (routellm_adapt.encode, local CPU)
+            "both"     the two side by side"""
     import predictors as P
-    E = np.array([P.embed(q) for q in questions], dtype=float)
-    E /= np.maximum(np.linalg.norm(E, axis=1, keepdims=True), 1e-12)
-    return E, np.array([P.meta(q) for q in questions], dtype=float)
+    parts = []
+    if source in ("bge", "both"):
+        E = np.array([P.embed(q) for q in questions], dtype=float)
+        parts.append(E / np.maximum(np.linalg.norm(E, axis=1, keepdims=True), 1e-12))
+    if source in ("routellm", "both"):
+        import routellm_adapt
+        parts.append(routellm_adapt.encode(questions))
+    return np.hstack(parts), np.array([P.meta(q) for q in questions], dtype=float)
 
 
 class PreferenceClassifier:
-    def __init__(self, models, k=24, C=0.3, prior=6.0, use_embedding=True, tau=0.7):
+    def __init__(self, models, k=24, C=0.3, prior=6.0, use_embedding=True, tau=0.7, source="bge"):
         self.models, self.k, self.C, self.prior, self.use_embedding, self.tau = list(models), k, C, prior, use_embedding, tau
+        self.source = source          # which question representation it was trained on (see question_features)
 
     # ---- the kind table (same estimate the learner uses), needed as the starting point
     def _table(self, kinds, Y):
@@ -235,7 +244,7 @@ def predict(question, kind):
     if clf is None:
         return None
     try:
-        E, M = question_features([question])
+        E, M = question_features([question], getattr(clf, "source", "bge"))
         return {m: float(v) for m, v in zip(clf.models, clf.proba(E, M, [kind])[0])}
     except Exception:
         return None

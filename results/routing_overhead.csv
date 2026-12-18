@@ -1,0 +1,6 @@
+﻿step,runs,ms_each,gpu_microwh_each,cpu_microwh_each,total_microwh_each,idle_gpu_w,idle_cpu_w
+A table router (kind + plan lookup),7474709,0.003,0.0,0.027,0.027,2.3,32.8
+"B question embedding (bge-m3, GPU)",354,70.715,158.413,475.397,633.81,2.3,25.1
+C classifier arithmetic,68610,0.364,0.0,2.675,2.675,2.8,34.0
+"D answer embedding (bge-m3, GPU)",394,63.549,225.661,395.592,621.253,2.4,33.3
+E RouteLLM BERT forward (CPU),791,31.648,0.0,164.55,164.55,3.3,46.8
