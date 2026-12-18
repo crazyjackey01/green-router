@@ -1,0 +1,13 @@
+﻿strategy,correct_pct,measured_mwh_per_question,saved_pct_vs_gemma3:12b,retries_per_100
+always gemma3:1b,39.2,9.101,95.7,0.0
+always exaone3.5:2.4b,63.2,33.284,84.3,0.0
+always llama3.1:8b,76.4,56.775,73.2,0.0
+always gemma3:12b,82.8,211.7,-0.0,0.0
+ladder: gemma3:1b → exaone3.5:2.4b → llama3.1:8b → gemma3:12b,93.2,77.584,63.4,100.4
+ladder: exaone3.5:2.4b → llama3.1:8b → gemma3:12b,91.6,94.959,55.1,50.8
+ladder: llama3.1:8b → gemma3:12b,88.4,118.688,43.9,23.6
+ladder: gemma3:1b → gemma3:12b,86.8,146.782,30.7,60.8
+perfect choice (upper bound),93.2,36.208,82.9,0.0
+"quality × energy router, one answer (meta+routellm)",76.7,,46.4,0
+"quality × energy router, one answer (embed)",53.7,,86.4,0
+random choice with the router's model shares,75.6,,49.8,0

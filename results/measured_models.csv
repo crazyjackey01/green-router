@@ -1,0 +1,5 @@
+﻿model,questions,correct_pct,correct_mmlu_pct,correct_gsm8k_pct,mean_in_tokens,mean_out_tokens,mean_seconds,tokens_per_second,measured_mwh_per_answer,gpu_mwh,cpu_mwh,measured_wh_per_1k_out_tokens,truncated_answers
+gemma3:1b,250,39.2,35.3,47.0,111,123,0.72,171.5,9.101,6.518,2.584,0.0739,9
+exaone3.5:2.4b,250,63.2,57.5,74.7,139,201,1.79,111.8,33.284,21.65,11.633,0.1659,6
+llama3.1:8b,250,76.4,74.3,80.7,109,119,2.53,47.0,56.775,41.471,15.304,0.4776,2
+gemma3:12b,250,82.8,80.2,88.0,112,140,9.43,14.8,211.7,69.753,141.947,1.5129,4

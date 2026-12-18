@@ -1,0 +1,6 @@
+﻿model,usd_per_1m_output_tokens,mean_tokens_per_answer,est_wh_per_answer,note
+Claude Haiku 5.5,0.5,1281,0.115,"cheapest per token, but reasons at length"
+Gemini 3.1 Flash-Lite,1.5,234,0.057,"3x the price of Haiku 5.5, about half the energy per answer"
+GPT-5.6 Terra,12.0,686,1.158,
+Gemini 3.1 Pro,12.0,1297,15.4,"same price as Terra, >10x the estimated energy"
+gpt-oss-120b,0.25,365,0.104,"cheaper than gpt-4o-mini ($0.60), ~10x its energy per answer"

@@ -1,0 +1,26 @@
+﻿what,setting,correct_pct,saved_pct,random_correct_pct,random_saved_pct_or_retries,share_gemma3:1b_pct,share_exaone3.5:2.4b_pct,share_llama3.1:8b_pct,share_gemma3:12b_pct
+bge-m3 embedding,1.0,74.7,72.0,71.5,71.6,0.0,41.0,50.6,8.4
+bge-m3 embedding,0.95,72.5,78.0,68.8,77.0,0.1,58.5,37.7,3.7
+simple features,1.0,80.7,27.9,78.4,33.6,0.2,13.8,29.5,56.5
+simple features,0.95,74.4,49.5,74.5,53.4,0.8,29.0,38.3,31.9
+RouteLLM 3 outputs,1.0,81.5,27.4,80.9,24.5,0.0,0.0,33.3,66.7
+RouteLLM 3 outputs,0.95,77.3,59.6,76.9,59.4,0.0,5.9,74.0,20.1
+ladder gemma3:1b → exaone3.5:2.4b → llama3.1:8b → gemma3:12b,always bottom,93.2,63.4,,,100.4
+ladder gemma3:1b → exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.4,90.8,57.1,,,72.8
+ladder gemma3:1b → exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.5,90.0,53.7,,,47.6
+ladder gemma3:1b → exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.6,89.6,51.9,,,36.0
+ladder gemma3:1b → exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.7,88.4,40.0,,,24.8
+ladder exaone3.5:2.4b → llama3.1:8b → gemma3:12b,always bottom,91.6,55.1,,,50.8
+ladder exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.4,90.8,54.6,,,50.0
+ladder exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.5,90.0,53.7,,,45.6
+ladder exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.6,89.6,51.9,,,36.0
+ladder exaone3.5:2.4b → llama3.1:8b → gemma3:12b,skip if P<0.7,88.4,40.0,,,24.8
+
+AUC by inputs,gemma3:1b,exaone3.5:2.4b,llama3.1:8b,gemma3:12b
+simple features,0.565,0.627,0.617,0.539
+RouteLLM 3 outputs,0.519,0.505,0.52,0.561
+simple + RouteLLM outputs,0.57,0.616,0.609,0.545
+RouteLLM internal layer,0.584,0.655,0.624,0.559
+bge-m3 embedding,0.58,0.672,0.581,0.594
+simple + embedding (PCA16),0.539,0.641,0.628,0.516
+simple + RouteLLM layer (PCA16),0.56,0.643,0.588,0.538

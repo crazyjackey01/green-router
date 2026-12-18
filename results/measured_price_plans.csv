@@ -1,0 +1,7 @@
+﻿plan,first_correct_pct,final_correct_pct,retries_per_100,measured_wh_per_100,cost_usd_per_100,start_model_counts
+reference model first,82.8,94.8,44.0,24.102,0.003623,"{""gemma3:12b"": 250}"
+price setting (level 0),82.0,94.8,43.6,16.11,0.002616,"{""mistral-nemo"": 132, ""gemma3:12b"": 37, ""llama3.1:8b"": 81}"
+level 1,81.2,94.8,44.4,15.49,0.002698,"{""mistral-nemo"": 96, ""llama3.1:8b"": 117, ""gemma3:12b"": 37}"
+Auto (level 2),80.0,94.8,45.6,14.076,0.002478,"{""mistral-nemo"": 132, ""llama3.1:8b"": 118}"
+level 3,79.6,94.8,46.4,12.882,0.002815,"{""mistral-nemo"": 132, ""llama3.2:3b"": 37, ""llama3.1:8b"": 81}"
+level 4,78.0,94.8,46.4,10.62,0.003037,"{""gemma3:4b"": 52, ""llama3.1:8b"": 117, ""llama3.2:3b"": 37, ""mistral-nemo"": 44}"

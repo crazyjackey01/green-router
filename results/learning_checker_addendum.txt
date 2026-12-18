@@ -1,0 +1,172 @@
+
+######## without_checker ########
+
+[api] cold, Auto, without_checker  (stream of 249 questions, in 6 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        75.7%      80.5%    4.8        98.5%     42.4      21.76      14.59   0.1167     31.1%
+    2        75.0%      80.7%    5.7        98.4%     40.8      21.12      12.94   0.1137     31.2%
+    3        76.4%      80.0%    3.6        98.8%     37.7      21.05      12.65   0.1103     24.1%
+    4        77.0%      79.0%    2.0        98.4%     37.6      21.95      15.02   0.1113     19.8%
+    5        78.0%      79.4%    1.4        98.0%     36.0      21.77      14.93   0.1153     16.7%
+    6        79.2%      80.0%    0.8        98.2%     34.0      20.41      13.48   0.1028     15.7%
+  learning router              first  76.9%  final  98.4%  retries  38.1  energy  21.35 Wh  cost $0.1117
+  best fixed plan (knows all)  first  79.9%  final  98.4%  retries  32.5  energy  13.95 Wh  cost $0.0664
+  price router (knows all)     first  81.9%  final  98.4%  retries  29.7  energy  16.30 Wh  cost $0.0639
+  reference model first        first  83.1%  final  98.4%  retries  24.5  energy  35.00 Wh  cost $0.2079
+  cheapest model first         first  57.0%  final  98.4%  retries  70.3  energy  21.33 Wh  cost $0.0504
+  gap to best fixed plan: first part 4.8 → last part 0.8 pts (closed 84%) | energy first part 21.8 → last 20.4 Wh
+
+[api] noisy, Auto, without_checker  (stream of 249 questions, in 6 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        73.8%      80.5%    6.7        83.9%     21.4      14.44       8.72   0.0731     31.1%
+    2        73.1%      80.7%    7.7        83.3%     20.4      13.77       7.81   0.0717     31.3%
+    3        73.3%      80.0%    6.7        82.9%     19.5      13.75       7.66   0.0727     24.4%
+    4        73.0%      79.0%    6.0        83.6%     20.1      14.67       7.95   0.0816     19.7%
+    5        73.9%      79.4%    5.5        83.3%     19.2      13.47       8.22   0.0703     17.9%
+    6        75.1%      80.0%    4.9        85.3%     20.2      12.85       6.87   0.0684     16.7%
+  learning router              first  73.7%  final  83.7%  retries  20.2  energy  13.83 Wh  cost $0.0730
+  best fixed plan (knows all)  first  79.9%  final  87.4%  retries  16.0  energy   7.88 Wh  cost $0.0379
+  price router (knows all)     first  81.9%  final  88.6%  retries  15.3  energy  10.74 Wh  cost $0.0382
+  reference model first        first  83.1%  final  90.5%  retries  13.6  energy  28.06 Wh  cost $0.1753
+  cheapest model first         first  57.0%  final  72.6%  retries  29.5  energy  14.62 Wh  cost $0.0163
+  gap to best fixed plan: first part 6.7 → last part 4.9 pts (closed 27%) | energy first part 14.4 → last 12.9 Wh
+
+[api] warm, Auto, without_checker  (stream of 125 questions, in 6 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        78.0%      78.1%    0.1        98.6%     33.7      16.52      14.47   0.0754      4.8%
+    2        80.2%      79.8%   -0.4        98.3%     30.5      18.04      15.56   0.0834      5.4%
+    3        79.0%      79.5%    0.5        97.9%     34.1      17.17      15.53   0.0842      4.6%
+    4        78.7%      79.1%    0.5        98.3%     33.7      16.70      13.78   0.0811      6.9%
+    5        80.6%      79.4%   -1.1        97.8%     31.4      17.23      15.83   0.0824      4.6%
+    6        81.3%      80.7%   -0.7        98.5%     29.2      14.57      11.78   0.0673      5.2%
+  learning router              first  79.6%  final  98.2%  retries  32.1  energy  16.70 Wh  cost $0.0789
+  best fixed plan (knows all)  first  79.4%  final  98.2%  retries  33.7  energy  14.48 Wh  cost $0.0698
+  price router (knows all)     first  81.6%  final  98.2%  retries  30.9  energy  16.89 Wh  cost $0.0674
+  reference model first        first  83.0%  final  98.2%  retries  25.1  energy  35.21 Wh  cost $0.2086
+  cheapest model first         first  57.4%  final  98.2%  retries  70.0  energy  21.88 Wh  cost $0.0538
+  gap to best fixed plan: first part 0.1 → last part -0.7 pts (closed 800%) | energy first part 16.5 → last 14.6 Wh
+
+[api] cold_long, Auto, without_checker  (stream of 1000 questions, in 10 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        75.0%      79.7%    4.7        98.5%     41.7      20.79      13.62   0.1048     30.4%
+    2        74.7%      79.2%    4.5        98.5%     38.6      18.84      12.93   0.0971     21.0%
+    3        78.0%      81.0%    3.0        98.2%     35.7      20.15      14.70   0.1037     16.9%
+    4        76.7%      80.0%    3.3        98.7%     34.9      19.11      12.93   0.0912     11.8%
+    5        78.8%      78.7%   -0.1        98.5%     33.2      20.96      15.42   0.1042     10.0%
+    6        79.0%      79.3%    0.4        98.1%     35.9      20.87      15.72   0.1034      9.5%
+    7        80.1%      80.3%    0.2        98.4%     31.3      17.73      13.77   0.0906      7.5%
+    8        78.7%      80.8%    2.1        98.7%     32.4      15.76      13.29   0.0771      8.0%
+    9        79.7%      80.9%    1.2        98.5%     31.5      17.61      14.53   0.0866      6.2%
+   10        79.5%      80.8%    1.4        98.4%     32.0      17.05      14.09   0.0826      6.5%
+  learning router              first  78.0%  final  98.4%  retries  34.7  energy  18.89 Wh  cost $0.0941
+  best fixed plan (knows all)  first  80.1%  final  98.4%  retries  32.1  energy  14.10 Wh  cost $0.0671
+  price router (knows all)     first  82.2%  final  98.4%  retries  29.1  energy  16.43 Wh  cost $0.0643
+  reference model first        first  83.2%  final  98.4%  retries  24.3  energy  35.29 Wh  cost $0.2095
+  cheapest model first         first  56.9%  final  98.4%  retries  70.1  energy  21.37 Wh  cost $0.0508
+  gap to best fixed plan: first part 4.7 → last part 1.4 pts (closed 70%) | energy first part 20.8 → last 17.1 Wh
+
+[api] noisy_long, Auto, without_checker  (stream of 1000 questions, in 10 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        72.2%      79.7%    7.5        82.2%     20.8      13.26       7.71   0.0661     30.3%
+    2        71.4%      79.2%    7.8        82.3%     19.6      11.70       7.14   0.0578     20.9%
+    3        74.2%      81.0%    6.8        83.7%     19.6      11.48       7.82   0.0580     15.7%
+    4        73.0%      80.0%    7.0        83.2%     18.6      11.07       6.98   0.0538     11.4%
+    5        71.0%      78.7%    7.7        83.0%     20.9      12.25       8.76   0.0620     10.3%
+    6        73.7%      79.3%    5.7        84.0%     20.8      13.73       8.74   0.0705      9.8%
+    7        75.6%      80.3%    4.7        85.6%     19.3      12.86       7.56   0.0612      8.7%
+    8        73.7%      80.8%    7.1        84.5%     19.7      13.97       7.52   0.0705      8.5%
+    9        75.1%      80.9%    5.8        84.8%     20.4      14.10       7.83   0.0708      7.5%
+   10        75.8%      80.8%    5.0        86.2%     20.4      11.88       7.67   0.0584      7.0%
+  learning router              first  73.6%  final  83.9%  retries  20.0  energy  12.63 Wh  cost $0.0629
+  best fixed plan (knows all)  first  80.1%  final  87.6%  retries  15.9  energy   7.77 Wh  cost $0.0376
+  price router (knows all)     first  82.2%  final  88.8%  retries  14.8  energy  10.35 Wh  cost $0.0361
+  reference model first        first  83.2%  final  90.5%  retries  13.9  energy  28.71 Wh  cost $0.1793
+  cheapest model first         first  56.9%  final  72.3%  retries  29.9  energy  14.55 Wh  cost $0.0157
+  gap to best fixed plan: first part 7.5 → last part 5.0 pts (closed 33%) | energy first part 13.3 → last 11.9 Wh
+  warm, learned level 0: first 81.2% energy 21.64 cost $0.0834 | Auto vs level 0: energy -23% cost -5% first -1.6 pts
+
+######## with_checker ########
+
+[api] cold, Auto, with_checker  (stream of 249 questions, in 6 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        77.3%      80.5%    3.1        98.5%     39.6      21.65      14.59   0.1172     31.1%
+    2        76.1%      80.7%    4.6        98.4%     39.0      21.30      12.94   0.1128     31.3%
+    3        77.9%      80.0%    2.1        98.8%     34.7      22.48      12.65   0.1151     24.1%
+    4        79.1%      79.0%   -0.2        98.4%     34.4      24.44      15.02   0.1279     18.6%
+    5        80.2%      79.4%   -0.8        98.0%     32.9      24.34      14.93   0.1263     15.6%
+    6        80.0%      80.0%    0.0        98.2%     33.0      22.23      13.48   0.1100     14.2%
+  learning router              first  78.4%  final  98.4%  retries  35.6  energy  22.75 Wh  cost $0.1183
+  best fixed plan (knows all)  first  79.9%  final  98.4%  retries  32.5  energy  13.95 Wh  cost $0.0664
+  price router (knows all)     first  81.9%  final  98.4%  retries  29.7  energy  16.30 Wh  cost $0.0639
+  reference model first        first  83.1%  final  98.4%  retries  24.5  energy  35.00 Wh  cost $0.2079
+  cheapest model first         first  57.0%  final  98.4%  retries  70.3  energy  21.33 Wh  cost $0.0504
+  gap to best fixed plan: first part 3.1 → last part 0.0 pts (closed 98%) | energy first part 21.7 → last 22.2 Wh
+
+[api] noisy, Auto, with_checker  (stream of 249 questions, in 6 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        75.1%      80.5%    5.4        84.7%     20.7      14.33       8.72   0.0753     31.1%
+    2        74.9%      80.7%    5.9        84.1%     18.4      14.34       7.81   0.0726     31.3%
+    3        78.2%      80.0%    1.8        86.3%     17.2      14.73       7.66   0.0765     23.1%
+    4        76.3%      79.0%    2.7        85.6%     18.5      14.75       7.95   0.0737     18.6%
+    5        78.6%      79.4%    0.8        86.9%     17.6      14.21       8.22   0.0720     16.6%
+    6        79.8%      80.0%    0.2        87.5%     16.9      13.57       6.87   0.0656     16.2%
+  learning router              first  77.1%  final  85.8%  retries  18.2  energy  14.32 Wh  cost $0.0726
+  best fixed plan (knows all)  first  79.9%  final  87.4%  retries  16.0  energy   7.88 Wh  cost $0.0379
+  price router (knows all)     first  81.9%  final  88.6%  retries  15.3  energy  10.74 Wh  cost $0.0382
+  reference model first        first  83.1%  final  90.5%  retries  13.6  energy  28.06 Wh  cost $0.1753
+  cheapest model first         first  57.0%  final  72.6%  retries  29.5  energy  14.62 Wh  cost $0.0163
+  gap to best fixed plan: first part 5.4 → last part 0.2 pts (closed 96%) | energy first part 14.3 → last 13.6 Wh
+
+[api] warm, Auto, with_checker  (stream of 125 questions, in 6 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        78.5%      78.1%   -0.4        98.6%     33.0      16.48      14.47   0.0748      4.8%
+    2        79.5%      79.8%    0.3        98.3%     31.1      18.24      15.56   0.0847      5.4%
+    3        79.6%      79.5%   -0.1        97.9%     33.6      19.19      15.53   0.0924      4.6%
+    4        79.7%      79.1%   -0.6        98.3%     31.6      16.80      13.78   0.0807      6.9%
+    5        81.3%      79.4%   -1.9        97.8%     30.8      18.43      15.83   0.0858      4.6%
+    6        82.5%      80.7%   -1.8        98.5%     28.4      16.15      11.78   0.0720      5.2%
+  learning router              first  80.2%  final  98.2%  retries  31.4  energy  17.54 Wh  cost $0.0816
+  best fixed plan (knows all)  first  79.4%  final  98.2%  retries  33.7  energy  14.48 Wh  cost $0.0698
+  price router (knows all)     first  81.6%  final  98.2%  retries  30.9  energy  16.89 Wh  cost $0.0674
+  reference model first        first  83.0%  final  98.2%  retries  25.1  energy  35.21 Wh  cost $0.2086
+  cheapest model first         first  57.4%  final  98.2%  retries  70.0  energy  21.88 Wh  cost $0.0538
+  gap to best fixed plan: first part -0.4 → last part -1.8 pts (closed nan%) | energy first part 16.5 → last 16.2 Wh
+
+[api] cold_long, Auto, with_checker  (stream of 1000 questions, in 10 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        76.0%      79.7%    3.8        98.5%     40.5      20.52      13.62   0.1037     30.1%
+    2        77.1%      79.2%    2.1        98.5%     35.6      18.51      12.93   0.0936     20.4%
+    3        79.3%      81.0%    1.7        98.2%     34.4      20.95      14.70   0.1076     16.6%
+    4        78.8%      80.0%    1.2        98.7%     32.2      18.95      12.93   0.0938     11.8%
+    5        79.0%      78.7%   -0.3        98.5%     33.1      21.18      15.42   0.1025     10.2%
+    6        78.2%      79.3%    1.1        98.1%     35.9      20.72      15.72   0.1011      9.2%
+    7        79.0%      80.3%    1.3        98.4%     33.5      18.15      13.77   0.0869      7.8%
+    8        79.0%      80.8%    1.8        98.7%     32.2      16.71      13.29   0.0793      8.3%
+    9        79.3%      80.9%    1.6        98.5%     31.4      17.20      14.53   0.0815      6.8%
+   10        79.6%      80.8%    1.2        98.4%     32.2      17.32      14.09   0.0805      6.8%
+  learning router              first  78.5%  final  98.4%  retries  34.1  energy  19.02 Wh  cost $0.0931
+  best fixed plan (knows all)  first  80.1%  final  98.4%  retries  32.1  energy  14.10 Wh  cost $0.0671
+  price router (knows all)     first  82.2%  final  98.4%  retries  29.1  energy  16.43 Wh  cost $0.0643
+  reference model first        first  83.2%  final  98.4%  retries  24.3  energy  35.29 Wh  cost $0.2095
+  cheapest model first         first  56.9%  final  98.4%  retries  70.1  energy  21.37 Wh  cost $0.0508
+  gap to best fixed plan: first part 3.8 → last part 1.2 pts (closed 67%) | energy first part 20.5 → last 17.3 Wh
+
+[api] noisy_long, Auto, with_checker  (stream of 1000 questions, in 10 equal parts; per 100 questions, retries included)
+ part  first right  best plan    gap  final right  retries  energy Wh  best plan   cost $  explored
+    1        74.7%      79.7%    5.0        84.5%     21.5      13.43       7.71   0.0700     30.1%
+    2        76.0%      79.2%    3.1        85.5%     18.7      12.73       7.14   0.0596     20.2%
+    3        76.2%      81.0%    4.8        85.3%     18.2      12.05       7.82   0.0568     16.8%
+    4        77.5%      80.0%    2.6        87.0%     17.7      13.40       6.98   0.0638     12.6%
+    5        77.3%      78.7%    1.4        86.0%     18.6      14.45       8.76   0.0700     10.9%
+    6        75.2%      79.3%    4.1        83.8%     18.1      12.40       8.74   0.0586      9.7%
+    7        78.2%      80.3%    2.0        86.5%     16.8      12.47       7.56   0.0582      8.2%
+    8        79.9%      80.8%    0.8        87.2%     16.0      12.50       7.52   0.0541      9.0%
+    9        77.4%      80.9%    3.5        86.0%     18.2      12.72       7.83   0.0577      7.4%
+   10        79.5%      80.8%    1.4        87.8%     17.6      12.25       7.67   0.0511      7.2%
+  learning router              first  77.2%  final  86.0%  retries  18.1  energy  12.84 Wh  cost $0.0600
+  best fixed plan (knows all)  first  80.1%  final  87.6%  retries  15.9  energy   7.77 Wh  cost $0.0376
+  price router (knows all)     first  82.2%  final  88.8%  retries  14.8  energy  10.35 Wh  cost $0.0361
+  reference model first        first  83.2%  final  90.5%  retries  13.9  energy  28.71 Wh  cost $0.1793
+  cheapest model first         first  56.9%  final  72.3%  retries  29.9  energy  14.55 Wh  cost $0.0157
+  gap to best fixed plan: first part 5.0 → last part 1.4 pts (closed 72%) | energy first part 13.4 → last 12.3 Wh
+  warm, learned level 0: first 81.8% energy 21.90 cost $0.0848 | Auto vs level 0: energy -20% cost -4% first -1.6 pts

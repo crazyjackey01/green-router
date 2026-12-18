@@ -1,0 +1,6 @@
+﻿model,correct_pct,measured_mwh_per_answer,usd_per_1m_answers,list_usd_per_1m_output_tokens,price_rank,energy_rank
+llama3.2:3b,68.8,18.68,45.97,0.33,5,1
+gemma3:4b,70.0,38.81,21.81,0.1,3,2
+llama3.1:8b,76.4,56.77,14.96,0.08,2,3
+mistral-nemo,76.4,90.44,7.33,0.03,1,4
+gemma3:12b,82.8,211.7,26.61,0.15,4,5

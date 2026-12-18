@@ -1,0 +1,11 @@
+﻿model,questions_labelled,correct_pct,mean_output_tokens,est_wh_per_1k_tokens,est_low,est_high,est_wh_per_answer,model_size,usd_per_1m_output_tokens,in_live_ladder
+EXAONE 3.5 2.4B,100,43.0,235,0.069,0.069,0.069,0.0162,published,0.1,no
+EXAONE 3.5 7.8B,100,63.0,223,0.074,0.074,0.074,0.0165,published,0.08,no
+Gemma 3 27B,100,74.0,159,0.094,0.094,0.094,0.0149,published,0.45,no
+gpt-4o-mini,549,64.5,136,0.06,0.055,0.066,0.0081,guessed by EcoLogits,0.6,yes
+gpt-oss-120b,249,57.0,462,0.285,0.285,0.285,0.1316,published,0.187,no
+Gemini 3.1 Flash-Lite,549,80.5,169,0.245,0.06,0.43,0.0415,guessed by EcoLogits,1.5,yes
+GPT-5.6 Luna,249,92.4,399,0.569,0.47,0.66,0.2269,guessed by EcoLogits,1.2,yes
+gpt-4o (concise),249,83.1,141,1.61,1.21,2.01,0.2263,guessed by EcoLogits,10.0,baseline
+GPT-5.6 Terra,249,93.6,393,1.688,1.21,2.17,0.6639,guessed by EcoLogits,12.0,yes
+gpt-4o (no instruction) = baseline,249,,292,1.61,1.21,2.01,0.4705,guessed by EcoLogits,10.0,baseline

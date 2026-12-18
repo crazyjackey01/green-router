@@ -1,0 +1,20 @@
+
+[local_priced] 250 questions, tables from half, evaluated on the other half, 50 splits, per 100 questions with retries (measured energy)
+rule                                first  final retries      Wh    cost $  energy   cost    acc  differs on
+price setting (level 0)             78.4%  95.1%    46.6   16.28   0.00255     +0%    +0%   +0.0         0%
+Auto (level 2), current rule        76.6%  95.1%    47.8   13.83   0.00274    -15%    +8%   -1.9        43%
+equal accuracy, cost cap +20%       78.3%  95.1%    46.8   16.29   0.00256     +0%    +1%   -0.1         1%
+equal accuracy, cost cap +100%      77.6%  95.1%    47.3   16.15   0.00274     -1%    +7%   -0.9        16%
+equal accuracy, no cost cap         77.3%  95.1%    47.6   15.58   0.00309     -4%   +21%   -1.2        24%
+within 1 pt, cost cap +20%          78.3%  95.1%    46.8   16.27   0.00256     -0%    +1%   -0.1         2%
+within 2 pts, cost cap +20%         78.2%  95.1%    46.8   16.20   0.00256     -0%    +1%   -0.2         3%
+
+[api] 249 questions, tables from half, evaluated on the other half, 50 splits, per 100 questions with retries (estimated energy)
+rule                                first  final retries      Wh    cost $  energy   cost    acc  differs on
+price setting (level 0)             80.3%  98.4%    31.8   18.11   0.07092     +0%    +0%   +0.0         0%
+Auto (level 2), current rule        78.8%  98.4%    32.9   14.87   0.07102    -18%    +0%   -1.5        31%
+equal accuracy, cost cap +20%       80.3%  98.4%    31.7   18.07   0.07093     -0%    +0%   +0.1         1%
+equal accuracy, cost cap +100%      80.3%  98.4%    30.9   17.51   0.07571     -3%    +7%   +0.0        14%
+equal accuracy, no cost cap         80.4%  98.4%    30.7   17.42   0.07628     -4%    +8%   +0.1        16%
+within 1 pt, cost cap +20%          80.3%  98.4%    31.7   18.02   0.07100     -1%    +0%   +0.0         1%
+within 2 pts, cost cap +20%         80.1%  98.4%    32.0   17.94   0.07130     -1%    +1%   -0.2         2%

@@ -1,0 +1,5 @@
+﻿model,wh_per_1k_out_tokens_constant,r2_out_tokens_only,r2_in_plus_out_tokens,median_abs_err_pct_of_constant,fit_fixed_mwh,fit_uwh_per_in_token,fit_uwh_per_out_token
+gemma3:1b,0.0739,0.828,0.898,23.3,-4.181,6.367,102.165
+exaone3.5:2.4b,0.1659,0.759,0.8,24.4,-12.334,41.524,198.576
+llama3.1:8b,0.4776,0.948,0.964,8.5,-10.041,17.17,546.373
+gemma3:12b,1.5129,0.966,0.973,4.4,12.808,45.604,1384.741

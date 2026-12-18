@@ -1,0 +1,27 @@
+# secrets and local settings
+.env
+.env.*
+
+# dependencies, build output, caches
+.venv/
+__pycache__/
+*.pyc
+bin/
+*.joblib
+
+# logs and the request log (contains questions people typed)
+logs/
+*.db
+
+# data: only the project's own question set and its labels are tracked.
+# Left out: model caches, raw model answers, judge transcripts, backups,
+# public benchmark samples (redistribution rights not checked), learned router state.
+data/*
+!data/questions.csv
+!data/make_questions.py
+!data/labeled_v2.csv
+
+# working files
+results/BRIEF_for_claude_old_0212.md
+results/judge_audit_25.*
+*.mp4

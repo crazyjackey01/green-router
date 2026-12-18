@@ -1,0 +1,22 @@
+seed,question,task,green_choice,green_ok,green_wh,price_choice,price_ok,price_wh
+7,"이 파이썬 코드 오류 고쳐줘.
+
+nums = [3, 1, 2]
+sorted_nums = nums.sort()
+print(sorted_nums[0])
+
+에러: TypeError: 'NoneType' object is not subscriptable",proofread,mid_api,1,0.0095,mid_local,1,0.0108
+7,"이 문단을 한국어로 번역해줘.
+
+Carbon offsets allow companies to compensate for their emissions by funding projects that reduce or remove greenhouse gases elsewhere. Critics argue that many offset projects overstate their impact, and that offsets can delay real emission cuts.",translate,mid_api,1,0.0043,mid_local,1,0.0055
+7,"자바스크립트 비동기 코드 설명해줘.
+
+async function load() {
+  console.log('A');
+  const res = await fetch('/api/data');
+  console.log('B');
+  return res.json();
+}
+load();
+console.log('C');",code,mid_api,0,0.0094,mid_local,0,0.0331
+7,'I'm looking forward to working with you'를 자연스러운 한국어로 번역해줘,translate,mid_api,1,0.0005,mid_local,1,0.0008

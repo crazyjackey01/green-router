@@ -1,0 +1,8 @@
+﻿type_ko,type,questions,stops_at_gpt-4o-mini_pct,stops_at_Gemini 3.1 Flash-Lite_pct,stops_at_GPT-5.6 Luna_pct,stops_at_GPT-5.6 Terra_pct,never_correct_pct
+번역,translate,14,100,0,0,0,0
+요약,summarize,15,80,20,0,0,0
+교정,proofread,13,92,8,0,0,0
+코딩,code,17,76,12,12,0,0
+추론·계산,reason,35,49,26,17,6,3
+일반,general,155,63,28,6,1,2
+전체,ALL,249,67,23,7,1,2

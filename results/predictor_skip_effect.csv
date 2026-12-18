@@ -1,0 +1,8 @@
+﻿rule,skipped_pct,saved_pct,user_retries_per_100
+never skip,0,79.1,46.2
+predictor: skip lowest 20%,20,77.8,35.4
+random: skip 20%,20,77.2,42.0
+predictor: skip lowest 35%,35,76.6,30.5
+random: skip 35%,35,76.2,37.9
+predictor: skip lowest 50%,50,74.4,27.9
+random: skip 50%,50,74.6,35.1

@@ -1,0 +1,6 @@
+﻿inputs,auc_mini_sufficient_n549,auc_flashlite_sufficient_n549
+RouteLLM 3 outputs only (n=249),0.671,0.604
+simple features + RouteLLM outputs (live),0.706,0.622
+RouteLLM internal layer (768),0.7,0.668
+simple features + bge-m3 embedding,0.709,0.607
+question + answer (answer-aware),0.742,0.657
