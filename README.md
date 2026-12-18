@@ -25,6 +25,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 .venv/bin/python tests/test_preference.py     # six checks, no model or key needed
 GR_MOCK=1 .venv/bin/python demo.py            # whole flow with fake model replies
+.venv/bin/python results/criteria.py          # each acceptance criterion and its result
 ```
 
 For real answers, create `.env` with `OPENAI_BASE_URL`, `OPENAI_API_KEY` (an OpenRouter key works), `GR_MODE=learn`, `GR_USE_PREFERENCE=1`, then `./serve.sh` and open http://localhost:8000.
@@ -86,6 +87,5 @@ Not yet done: a human check of the AI judge's verdicts. 25 are prepared.
 - The table driving the same objective matches the classifier, so the gain over a price-only router comes from the energy objective, not from per-question prediction.
 - On the local pool the corrected setting lost 3.3 points of first-answer accuracy, more than the 2 it aims for.
 - Small samples: 249 and 250 questions.
-- The results scripts need data that is not in the repository.
 
 Detailed tables: `results/REPORT.md`.
